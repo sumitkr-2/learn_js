@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Execution Context - JavaScript Mastery</title>
+    <link rel="stylesheet" href="../css/style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Segoe%20UI:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="nav-brand"><i class="fab fa-js"></i> JS Mastery</div>
+      <ul class="nav-links">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../index.html#topics">Topics</a></li>
+        <li><a href="cheatsheet.html" target="_blank">Cheatsheet</a></li>
+      </ul>
+      <button id="themeToggle" class="theme-toggle">Night Mode</button>
+    </nav>
+
+    <main class="page-content">
+      <div class="container">
+        <div class="breadcrumb">
+          <a href="../index.html">Home</a>
+          <span>/</span>
+          <span>Execution Context</span>
+        </div>
+
+        <h1>Execution Context in JavaScript</h1>
+
+        <h2>What is Execution Context?</h2>
+        <p>
+          An Execution Context is an <strong>environment</strong> where
+          JavaScript code is executed. Think of it as a desk with paper
+          (variables) and your brain (code execution).
+        </p>
+
+        <div class="rule-box">
+          <strong>Real-World Analogy:</strong>
+          <p style="margin-top: 8px">
+            Your desk has paper (Memory) for writing values and your brain (Code
+            Execution) for calculations. The entire setup is an Execution
+            Context!
+          </p>
+        </div>
+
+        <h2>Two Phases</h2>
+        <table class="status-table">
+          <tr>
+            <th>Phase</th>
+            <th>What Happens</th>
+          </tr>
+          <tr>
+            <td><strong>Creation Phase</strong></td>
+            <td>Memory setup, hoisting, this binding</td>
+          </tr>
+          <tr>
+            <td><strong>Execution Phase</strong></td>
+            <td>Code runs line by line</td>
+          </tr>
+        </table>
+
+        <h3>Creation Phase Example</h3>
+        <div class="code-block">
+          <span class="comment">// What JS does in creation phase:</span>
+          <span class="comment">// 1. Create Global Object (window)</span>
+          <span class="comment">// 2. Create 'this' binding</span>
+          <span class="comment"
+            >// 3. Setup memory for variables and functions</span
+          >
+          <span class="keyword">var</span> <span class="variable">a</span> =
+          <span class="number">10</span>;
+          <span class="comment">// var gets undefined</span>
+          <span class="function">greet</span>();
+          <span class="comment">// Function hoisted!</span>
+          <span class="keyword">function</span>
+          <span class="function">greet</span>() {
+          <span class="function">console</span>.<span class="function">log</span
+          >(<span class="string">"Hello!"</span>); }
+        </div>
+
+        <h2>Call Stack</h2>
+        <p>
+          The Call Stack keeps track of which execution context is currently
+          running. It's like a <strong>stack of plates</strong> - last in, first
+          out!
+        </p>
+
+        <h3>Call Stack Example</h3>
+        <div class="code-block">
+          <span class="keyword">function</span>
+          <span class="function">first</span>() {
+          <span class="function">console</span>.<span class="function">log</span
+          >(<span class="string">"First starts"</span>);
+          <span class="function">second</span>();
+          <span class="function">console</span>.<span class="function">log</span
+          >(<span class="string">"First ends"</span>); }
+
+          <span class="keyword">function</span>
+          <span class="function">second</span>() {
+          <span class="function">console</span>.<span class="function">log</span
+          >(<span class="string">"Second starts"</span>);
+          <span class="function">third</span>();
+          <span class="function">console</span>.<span class="function">log</span
+          >(<span class="string">"Second ends"</span>); }
+
+          <span class="keyword">function</span>
+          <span class="function">third</span>() {
+          <span class="function">console</span>.<span class="function">log</span
+          >(<span class="string">"Third running"</span>); }
+
+          <span class="function">first</span>();
+          <span class="comment">// Call Stack order:</span>
+          <span class="comment">// first() → second() → third()</span>
+          <span class="comment">// then pops in reverse order</span>
+        </div>
+
+        <h2>Types of Execution Context</h2>
+        <table class="status-table">
+          <tr>
+            <th>Type</th>
+            <th>Description</th>
+            <th>this</th>
+          </tr>
+          <tr>
+            <td><strong>Global</strong></td>
+            <td>Default context</td>
+            <td>Global object</td>
+          </tr>
+          <tr>
+            <td><strong>Function</strong></td>
+            <td>Created when function called</td>
+            <td>Depends on call</td>
+          </tr>
+        </table>
+
+        <h2>Interview QA</h2>
+
+        <div class="qa-box">
+          <strong>Q: What is an Execution Context?</strong>
+          <p style="margin-top: 10px">
+            <strong>A:</strong> An Execution Context is an abstract environment
+            where JavaScript code executes. It contains the variable
+            environment, scope chain, and 'this' binding. Every function call
+            creates a new context.
+          </p>
+        </div>
+
+        <div class="qa-box">
+          <strong>Q: Two phases of Execution Context?</strong>
+          <p style="margin-top: 10px">
+            <strong>A:</strong> Creation Phase (hoisting, memory setup, 'this'
+            binding) and Execution Phase (code runs line by line).
+          </p>
+        </div>
+
+        <div class="qa-box">
+          <strong>Q: What is the Call Stack?</strong>
+          <p style="margin-top: 10px">
+            <strong>A:</strong> A LIFO (Last In, First Out) data structure that
+            tracks execution contexts. When a function is called, its context is
+            pushed. When it finishes, it's popped.
+          </p>
+        </div>
+
+        <div class="page-nav">
+          <a href="hoisting.html" class="nav-btn">Previous: Hoisting</a>
+          <a href="closures.html" class="nav-btn">Next: Closures</a>
+        </div>
+      </div>
+    </main>
+
+    <script src="../js/main.js"></script>
+  </body>
+</html>

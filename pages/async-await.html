@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Async/Await - JavaScript Mastery</title>
+    <link rel="stylesheet" href="../css/style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Segoe%20UI:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="nav-brand"><i class="fab fa-js"></i> JS Mastery</div>
+      <ul class="nav-links">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../index.html#topics">Topics</a></li>
+        <li><a href="cheatsheet.html" target="_blank">Cheatsheet</a></li>
+      </ul>
+      <button id="themeToggle" class="theme-toggle">Night Mode</button>
+    </nav>
+
+    <main class="page-content">
+      <div class="container">
+        <div class="breadcrumb">
+          <a href="../index.html">Home</a>
+          <span>/</span>
+          <span>Async/Await</span>
+        </div>
+
+        <h1>Async/Await in JavaScript</h1>
+
+        <h2>What is Async/Await?</h2>
+        <p>
+          <code>async/await</code> is
+          <strong>syntax built on top of Promises</strong> that makes
+          asynchronous code look and behave like synchronous code.
+        </p>
+
+        <div class="rule-box">
+          <strong>Real-World Analogy:</strong>
+          <p style="margin-top: 8px">
+            With callbacks/promises, you'd start cooking and periodically check
+            the oven while doing other things. With async/await, it's like
+            waiting by the oven until it beeps - much easier to follow!
+          </p>
+        </div>
+
+        <h2>The async Keyword</h2>
+        <p>The <code>async</code> keyword before a function does two things:</p>
+        <ol style="margin-left: 20px; margin-top: 10px">
+          <li>Always makes the function return a Promise</li>
+          <li>Allows using <code>await</code> inside the function</li>
+        </ol>
+
+        <h3>async Functions Always Return Promises</h3>
+        <div class="code-block">
+          <span class="comment">// async functions ALWAYS return promises</span>
+          <span class="keyword">async</span>
+          <span class="keyword">function</span>
+          <span class="function">greet</span>() {
+          <span class="keyword">return</span>
+          <span class="string">"Hello!"</span>; }
+          <span class="variable">greet</span>().<span class="function"
+            >then</span
+          >(<span class="function">console</span>.<span class="function"
+            >log</span
+          >); <span class="comment">// "Hello!"</span>
+
+          <span class="comment"
+            >// Even without await, it returns a promise</span
+          >
+          <span class="keyword">async</span>
+          <span class="keyword">function</span>
+          <span class="function">add</span>(<span class="variable">a</span>,
+          <span class="variable">b</span>) { <span class="keyword">return</span>
+          <span class="variable">a</span> + <span class="variable">b</span>; }
+          <span class="function">add</span>(<span class="number">2</span>,
+          <span class="number">3</span>).<span class="function">then</span
+          >(<span class="function">console</span>.<span class="function"
+            >log</span
+          >); <span class="comment">// 5</span>
+        </div>
+
+        <h2>The await Keyword</h2>
+        <p>
+          <code>await</code> pauses the async function until the Promise is
+          settled.
+        </p>
+
+        <h3>Basic Example</h3>
+        <div class="code-block">
+          <span class="keyword">function</span>
+          <span class="function">fetchData</span>() {
+          <span class="keyword">return</span> <span class="keyword">new</span>
+          <span class="function">Promise</span>(<span class="variable"
+            >resolve</span
+          >
+          => { <span class="function">setTimeout</span>(() =>
+          <span class="variable">resolve</span>(<span class="string"
+            >"Data received"</span
+          >), <span class="number">1000</span>); }); }
+
+          <span class="keyword">async</span>
+          <span class="keyword">function</span>
+          <span class="function">getData</span>() {
+          <span class="function">console</span>.<span class="function">log</span
+          >(<span class="string">"Fetching..."</span>);
+          <span class="keyword">const</span>
+          <span class="variable">result</span> =
+          <span class="keyword">await</span>
+          <span class="function">fetchData</span>();
+          <span class="function">console</span>.<span class="function">log</span
+          >(<span class="variable">result</span>);
+          <span class="comment">// "Data received" (after 1 second)</span>
+          <span class="function">console</span>.<span class="function">log</span
+          >(<span class="string">"Done!"</span>); }
+          <span class="function">getData</span>();
+          <span class="comment">// Output:</span>
+          <span class="comment">// Fetching...</span>
+          <span class="comment">// (1 second pause)</span>
+          <span class="comment">// Data received</span>
+          <span class="comment">// Done!</span>
+        </div>
+
+        <div class="rule-box">
+          <strong>Important Rules:</strong>
+          <ul style="margin-top: 10px; margin-left: 20px">
+            <li>await can ONLY be used inside an async function</li>
+            <li>await pauses execution until the promise resolves</li>
+            <li>If the promise rejects, await throws the error</li>
+          </ul>
+        </div>
+
+        <h2>Error Handling with Try/Catch</h2>
+        <p>The best way to handle errors in async/await!</p>
+
+        <h3>Example with Error Handling</h3>
+        <div class="code-block">
+          <span class="keyword">async</span>
+          <span class="keyword">function</span>
+          <span class="function">fetchUser</span>(<span class="variable"
+            >id</span
+          >) { <span class="keyword">return</span>
+          <span class="keyword">new</span>
+          <span class="function">Promise</span>((<span class="variable"
+            >resolve</span
+          >, <span class="variable">reject</span>) => {
+          <span class="function">setTimeout</span>(() => {
+          <span class="keyword">if</span> (<span class="variable">id</span> ===
+          <span class="number">1</span>) {
+          <span class="variable">resolve</span>({
+          <span class="property">id</span>: <span class="number">1</span>,
+          <span class="property">name</span>:
+          <span class="string">"Sumit"</span> }); }
+          <span class="keyword">else</span> {
+          <span class="variable">reject</span>(<span class="keyword">new</span>
+          <span class="builtin">Error</span>(<span class="string"
+            >"User not found"</span
+          >)); } }, <span class="number">500</span>); }); }
+
+          <span class="keyword">async</span>
+          <span class="keyword">function</span>
+          <span class="function">getUserData</span>() {
+          <span class="keyword">try</span> { <span class="keyword">const</span>
+          <span class="variable">user</span> =
+          <span class="keyword">await</span>
+          <span class="function">fetchUser</span>(<span class="number">1</span
+          >); <span class="function">console</span>.<span class="function"
+            >log</span
+          >(<span class="string">"User:"</span>,
+          <span class="variable">user</span>); }
+          <span class="keyword">catch</span> (<span class="variable">error</span
+          >) { <span class="function">console</span>.<span class="function"
+            >error</span
+          >(<span class="string">"Error:"</span>,
+          <span class="variable">error</span>.<span class="property"
+            >message</span
+          >); } <span class="keyword">finally</span> {
+          <span class="function">console</span>.<span class="function">log</span
+          >(<span class="string">"Operation complete"</span>); } }
+          <span class="function">getUserData</span>();
+        </div>
+
+        <h2>Parallel vs Sequential Execution</h2>
+
+        <div class="comparison-grid">
+          <div class="comparison-item">
+            <h4>Sequential (Slow)</h4>
+            <div class="code-block">
+              <span class="keyword">async</span>
+              <span class="keyword">function</span>
+              <span class="function">sequential</span>() {
+              <span class="keyword">const</span>
+              <span class="variable">a</span> =
+              <span class="keyword">await</span>
+              <span class="function">wait</span>(<span class="number">1000</span
+              >, <span class="string">"A"</span>);
+              <span class="keyword">const</span>
+              <span class="variable">b</span> =
+              <span class="keyword">await</span>
+              <span class="function">wait</span>(<span class="number">1000</span
+              >, <span class="string">"B"</span>);
+              <span class="keyword">const</span>
+              <span class="variable">c</span> =
+              <span class="keyword">await</span>
+              <span class="function">wait</span>(<span class="number">1000</span
+              >, <span class="string">"C"</span>);
+              <span class="keyword">return</span>
+              <span class="string">`${a}, ${b}, ${c}`</span>; }
+              <span class="comment">// Time: ~3 seconds</span>
+            </div>
+          </div>
+          <div class="comparison-item">
+            <h4>Parallel (Fast)</h4>
+            <div class="code-block">
+              <span class="keyword">async</span>
+              <span class="keyword">function</span>
+              <span class="function">parallel</span>() {
+              <span class="keyword">const</span>
+              <span class="variable">promises</span> = [
+              <span class="function">wait</span>(<span class="number">1000</span
+              >, <span class="string">"A"</span>),
+              <span class="function">wait</span>(<span class="number">1000</span
+              >, <span class="string">"B"</span>),
+              <span class="function">wait</span>(<span class="number">1000</span
+              >, <span class="string">"C"</span>) ];
+              <span class="keyword">const</span> [<span class="variable">a</span
+              >, <span class="variable">b</span>,
+              <span class="variable">c</span>] =
+              <span class="keyword">await</span>
+              <span class="function">Promise</span>.<span class="function"
+                >all</span
+              >(<span class="variable">promises</span>);
+              <span class="keyword">return</span>
+              <span class="string">`${a}, ${b}, ${c}`</span>; }
+              <span class="comment">// Time: ~1 second</span>
+            </div>
+          </div>
+        </div>
+
+        <h3>Helper Function</h3>
+        <div class="code-block">
+          <span class="keyword">function</span>
+          <span class="function">wait</span>(<span class="variable">ms</span>,
+          <span class="variable">value</span>) {
+          <span class="keyword">return</span> <span class="keyword">new</span>
+          <span class="function">Promise</span>(<span class="variable"
+            >resolve</span
+          >
+          => <span class="function">setTimeout</span>(() =>
+          <span class="variable">resolve</span>(<span class="variable"
+            >value</span
+          >), <span class="variable">ms</span>)); }
+        </div>
+
+        <h2>Async Arrow Functions</h2>
+        <div class="code-block">
+          <span class="comment">// Arrow function</span>
+          <span class="keyword">const</span>
+          <span class="variable">fetchData</span> =
+          <span class="keyword">async</span> () => {
+          <span class="keyword">const</span>
+          <span class="variable">response</span> =
+          <span class="keyword">await</span>
+          <span class="function">fetch</span>(<span class="string"
+            >"/api/data"</span
+          >); <span class="keyword">return</span>
+          <span class="variable">response</span>.<span class="function"
+            >json</span
+          >(); };
+
+          <span class="comment">// IIFE (Immediately Invoked)</span>
+          (<span class="keyword">async</span> () => {
+          <span class="keyword">const</span>
+          <span class="variable">data</span> =
+          <span class="keyword">await</span>
+          <span class="function">fetchData</span>();
+          <span class="function">console</span>.<span class="function">log</span
+          >(<span class="variable">data</span>); })();
+        </div>
+
+        <h2>Interview QA</h2>
+
+        <div class="qa-box">
+          <strong>Q: What is async/await?</strong>
+          <p style="margin-top: 10px">
+            <strong>A:</strong> async/await is syntactic sugar over Promises.
+            async declares an async function that always returns a Promise, and
+            await pauses execution until a Promise resolves.
+          </p>
+        </div>
+
+        <div class="qa-box">
+          <strong>Q: What happens if you forget 'await'?</strong>
+          <p style="margin-top: 10px">
+            <strong>A:</strong> The function won't wait for the Promise to
+            resolve. It will return a pending Promise immediately, and code
+            after it will execute before the Promise resolves.
+          </p>
+        </div>
+
+        <div class="qa-box">
+          <strong>Q: How to handle errors in async/await?</strong>
+          <p style="margin-top: 10px">
+            <strong>A:</strong> Use try/catch/finally blocks. If a Promise
+            rejects, the await throws the error, which can be caught in the
+            catch block.
+          </p>
+        </div>
+
+        <div class="qa-box">
+          <strong>Q: Can you use await without async?</strong>
+          <p style="margin-top: 10px">
+            <strong>A:</strong> No! await can only be used inside functions
+            declared with async. Using it outside throws SyntaxError.
+          </p>
+        </div>
+
+        <div class="page-nav">
+          <a href="promises.html" class="nav-btn">Previous: Promises</a>
+          <a href="event-loop.html" class="nav-btn">Next: Event Loop</a>
+        </div>
+      </div>
+    </main>
+
+    <script src="../js/main.js"></script>
+  </body>
+</html>

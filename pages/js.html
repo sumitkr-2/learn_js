@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>The Complete JS Master Notes</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; line-height: 1.6; color: #333; max-width: 1000px; margin: auto; padding: 20px; background-color: #f8f9fa; }
+        .module { background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); margin-bottom: 40px; border-top: 8px solid #f1c40f; }
+        h1 { text-align: center; color: #2c3e50; font-size: 2.5em; text-transform: uppercase; }
+        h2 { color: #2980b9; border-bottom: 2px solid #eee; padding-bottom: 10px; }
+        h3 { color: #16a085; }
+        .code-snippet { background: #2d3436; color: #dfe6e9; padding: 15px; border-radius: 8px; font-family: 'Consolas', monospace; overflow-x: auto; position: relative; }
+        .code-snippet .keyword { color: #c792ea; font-weight: bold; }
+        .code-snippet .function { color: #82aaff; }
+        .code-snippet .variable { color: #addb67; }
+        .code-snippet .string { color: #c3e88d; }
+        .code-snippet .comment { color: #676e95; font-style: italic; }
+        .code-snippet .number { color: #f78c6c; }
+        .code-snippet .syntax { color: #ffcb6b; font-weight: bold; }
+        .syntax { color: #fab1a0; font-weight: bold; }
+        .image-placeholder { background: #dfe6e9; border: 2px dashed #b2bec3; height: 200px; display: flex; align-items: center; justify-content: center; color: #636e72; margin: 20px 0; font-style: italic; border-radius: 8px; }
+        .qa { background: #fff3cd; border-left: 5px solid #ffc107; padding: 15px; margin: 15px 0; border-radius: 4px; }
+        .rule { background: #d1edda; border-left: 5px solid #28a745; padding: 10px; margin: 10px 0; font-weight: bold; }
+        table { width: 100%; border-collapse: collapse; margin: 15px 0; }
+        th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+        th { background: #2980b9; color: white; }
+        code { background: #f0f0f0; padding: 2px 6px; border-radius: 4px; font-family: 'Consolas', monospace; }
+    </style>
+</head>
+<body>
+
+    <h1>JavaScript Zero to Mastery Notes</h1>
+
+    <div class="module">
+        <h2>1. How JS Works: Execution Context</h2>
+        <p>Everything in JS happens inside an <strong>Execution Context</strong>. It has two phases: Memory Creation and Code Execution.</p>
+        
+        <div class="image-placeholder">
+            
+        </div>
+
+        <div class="qa">
+            <strong>Q: What is Hoisting?</strong><br>
+            A: Accessing variables and functions before they are initialized. <code>var</code> is hoisted as <code>undefined</code>, while <code>let/const</code> are in the "Temporal Dead Zone".
+        </div>
+
+        <div class="code-snippet">
+<span class="syntax">// Syntax: Execution Phase</span>
+var a = 2;
+function square(n) {
+    var ans = n * n;
+    return ans;
+}
+var sq2 = square(a);
+        </div>
+    </div>
+
+    <div class="module" style="border-top-color: #e67e22;">
+        <h2>2. Closures & Scope</h2>
+        <p>A closure is a function bundled together with its lexical environment.</p>
+        
+        <div class="image-placeholder">
+            
+        </div>
+
+        <div class="code-snippet">
+function outer() {
+    let count = 0;
+    return function inner() {
+        count++; // Remembers 'count' even after outer() is gone
+        console.log(count);
+    };
+}
+const counter = outer();
+counter(); // 1
+counter(); // 2
+        </div>
+        <div class="rule">Rule: Closures are used for Data Privacy and Factory Functions.</div>
+    </div>
+
+    <div class="module" style="border-top-color: #3498db;">
+        <h2>3. Asynchronous JS (Promises & Event Loop)</h2>
+        <p>Handling tasks that take time (API, Timers).</p>
+
+        
+
+        <div class="qa">
+            <strong>Q: Promise vs Callback?</strong><br>
+            A: Promises solve "Callback Hell" and "Inversion of Control" by giving the control back to the programmer.
+        </div>
+
+        <div class="code-snippet">
+<span class="syntax">// API Handling with Async/Await</span>
+const fetchData = async () => {
+    try {
+        const response = await fetch('https://api.example.com/data');
+        const data = await response.json();
+        console.log(data);
+    } catch (error) {
+        console.error("API Failed:", error);
+    }
+};
+        </div>
+    </div>
+
+    <div class="module" style="border-top-color: #9b59b6;">
+        <h2>4. Prototype & 'this' Keyword</h2>
+        <table>
+            <tr>
+                <th>Topic</th>
+                <th>Syntax/Key Point</th>
+            </tr>
+            <tr>
+                <td><strong>this</strong></td>
+                <td>Value depends on <em>how</em> the function is called (Call, Apply, Bind).</td>
+            </tr>
+            <tr>
+                <td><strong>Prototypes</strong></td>
+                <td>Mechanism by which JS objects inherit features from one another.</td>
+            </tr>
+        </table>
+
+        <div class="code-snippet">
+<span class="syntax">// Prototypal Inheritance</span>
+let user = { name: "Sumit" };
+let admin = { isAdmin: true };
+admin.__proto__ = user; // admin now has access to name
+        </div>
+    </div>
+
+    <div class="module" style="border-top-color: #e74c3c;">
+        <h2>5. Essential Interview Q&A</h2>
+        <div class="qa">
+            <strong>Q: Difference between == and ===?</strong><br>
+            A: <code>==</code> checks value (type coercion), <code>===</code> checks value AND type.
+        </div>
+        <div class="qa">
+            <strong>Q: What is the Microtask Queue?</strong><br>
+            A: Promises and MutationObservers go here. It has HIGHER priority than the Callback Queue (setTimeout).
+        </div>
+    </div>
+
+</body>
+</html>

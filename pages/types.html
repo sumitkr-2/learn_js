@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Data Types - JavaScript Mastery</title>
+    <link rel="stylesheet" href="../css/style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Segoe%20UI:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="nav-brand"><i class="fab fa-js"></i> JS Mastery</div>
+      <ul class="nav-links">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../index.html#topics">Topics</a></li>
+        <li><a href="cheatsheet.html" target="_blank">Cheatsheet</a></li>
+      </ul>
+      <button id="themeToggle" class="theme-toggle">Night Mode</button>
+    </nav>
+
+    <main class="page-content">
+      <div class="container">
+        <div class="breadcrumb">
+          <a href="../index.html">Home</a>
+          <span>/</span>
+          <span>Data Types</span>
+        </div>
+
+        <h1>Data Types in JavaScript</h1>
+
+        <h2>Primitive vs Non-Primitive</h2>
+        <table class="status-table">
+          <tr>
+            <th>Category</th>
+            <th>Types</th>
+            <th>Characteristics</th>
+          </tr>
+          <tr>
+            <td><strong>Primitive</strong></td>
+            <td>String, Number, Boolean, undefined, null, Symbol, BigInt</td>
+            <td>Immutable, stored by value</td>
+          </tr>
+          <tr>
+            <td><strong>Non-Primitive</strong></td>
+            <td>Object, Array, Function</td>
+            <td>Mutable, stored by reference</td>
+          </tr>
+        </table>
+
+        <h2>Primitive Types</h2>
+
+        <h3>1. String</h3>
+        <div class="code-block">
+          <span class="keyword">let</span> <span class="variable">name</span> =
+          <span class="string">"Sumit"</span>; <span class="keyword">let</span>
+          <span class="variable">empty</span> = <span class="string">""</span>;
+          <span class="keyword">let</span>
+          <span class="variable">template</span> =
+          <span class="string"
+            >`Hello, <span class="variable">${name}</span>`</span
+          >; <span class="function">console</span>.<span class="function"
+            >log</span
+          >(<span class="variable">template</span>);
+          <span class="comment">// "Hello, Sumit"</span>
+        </div>
+
+        <h3>2. Number</h3>
+        <div class="code-block">
+          <span class="keyword">let</span>
+          <span class="variable">integer</span> =
+          <span class="number">42</span>; <span class="keyword">let</span>
+          <span class="variable">decimal</span> =
+          <span class="number">3.14</span>; <span class="keyword">let</span>
+          <span class="variable">negative</span> =
+          <span class="number">-10</span>; <span class="keyword">let</span>
+          <span class="variable">bigInt</span> =
+          <span class="number">123n</span>;
+          <span class="comment">// BigInt type</span>
+          <span class="keyword">let</span>
+          <span class="variable">notNumber</span> =
+          <span class="builtin">NaN</span>;
+          <span class="comment">// Not a Number</span>
+        </div>
+
+        <h3>3. Boolean</h3>
+        <div class="code-block">
+          <span class="keyword">let</span>
+          <span class="variable">isActive</span> =
+          <span class="keyword">true</span>; <span class="keyword">let</span>
+          <span class="variable">isDone</span> =
+          <span class="keyword">false</span>;
+          <span class="comment">// Truthy/Falsy values</span>
+          <span class="keyword">if</span> (<span class="number">1</span>) {
+          <span class="comment">// true - 1 is truthy</span> }
+          <span class="keyword">if</span> (<span class="number">0</span>) {
+          <span class="comment">// false - 0 is falsy</span> }
+          <span class="keyword">if</span> (<span class="string">""</span>) {
+          <span class="comment">// false - empty string</span> }
+          <span class="keyword">if</span> (<span class="string">"hello"</span>)
+          { <span class="comment">// true - non-empty</span> }
+        </div>
+
+        <h3>4. undefined vs null</h3>
+        <div class="code-block">
+          <span class="keyword">let</span>
+          <span class="variable">notDefined</span>;
+          <span class="comment">// undefined (automatic)</span>
+          <span class="keyword">let</span>
+          <span class="variable">emptyValue</span> =
+          <span class="keyword">null</span>;
+          <span class="comment">// null (intentional)</span>
+          <span class="function">console</span>.<span class="function">log</span
+          >(<span class="keyword">typeof</span>
+          <span class="keyword">null</span>);
+          <span class="comment">// "object" (JS quirk!)</span>
+        </div>
+
+        <h2>Type Coercion</h2>
+        <p>Automatic conversion of one type to another.</p>
+
+        <h3>Implicit Coercion</h3>
+        <div class="code-block">
+          <span class="comment">// String coercion</span>
+          <span class="keyword">let</span>
+          <span class="variable">result</span> =
+          <span class="string">"5"</span> + <span class="number">3</span>;
+          <span class="function">console</span>.<span class="function">log</span
+          >(<span class="variable">result</span>);
+          <span class="comment">// "53" (number becomes string)</span>
+
+          <span class="comment">// Number coercion</span>
+          <span class="variable">result</span> =
+          <span class="string">"5"</span> - <span class="number">2</span>;
+          <span class="function">console</span>.<span class="function">log</span
+          >(<span class="variable">result</span>);
+          <span class="comment">// 3 (string becomes number)</span>
+
+          <span class="comment">// Boolean coercion</span>
+          <span class="variable">result</span> =
+          <span class="string">"hello"</span> && <span class="number">0</span>;
+          <span class="function">console</span>.<span class="function">log</span
+          >(<span class="variable">result</span>);
+          <span class="comment">// 0 (falsy)</span>
+        </div>
+
+        <h3>Explicit Coercion</h3>
+        <div class="code-block">
+          <span class="comment">// To String</span>
+          <span class="keyword">let</span> <span class="variable">num</span> =
+          <span class="number">42</span>;
+          <span class="variable">num</span>.<span class="function"
+            >toString</span
+          >(); <span class="comment">// "42"</span>
+          <span class="builtin">String</span>(<span class="variable">num</span
+          >); <span class="comment">// "42"</span>
+
+          <span class="comment">// To Number</span>
+          <span class="builtin">Number</span>(<span class="string">"42"</span>);
+          <span class="comment">// 42</span>
+          <span class="builtin">parseInt</span>(<span class="string"
+            >"42px"</span
+          >); <span class="comment">// 42</span>
+          <span class="builtin">parseFloat</span>(<span class="string"
+            >"3.14"</span
+          >); <span class="comment">// 3.14</span>
+          <span class="operator">+</span><span class="string">"42"</span>;
+          <span class="comment">// 42 (unary plus)</span>
+
+          <span class="comment">// To Boolean</span>
+          <span class="builtin">Boolean</span>(<span class="string"
+            >"hello"</span
+          >); <span class="comment">// true</span>
+          <span class="operator">!</span><span class="string">"hello"</span>;
+          <span class="comment">// false</span>
+        </div>
+
+        <h2>Falsy Values</h2>
+        <div class="code-block">
+          <span class="comment">// Only 8 falsy values in JavaScript:</span>
+          <span class="keyword">if</span> (!<span class="keyword">false</span>)
+          {} <span class="comment">// false</span>
+          <span class="keyword">if</span> (!<span class="number">0</span>) {}
+          <span class="comment">// 0, -0</span>
+          <span class="keyword">if</span> (!<span class="string">""</span>) {}
+          <span class="comment">// empty string</span>
+          <span class="keyword">if</span> (!<span class="keyword">null</span>)
+          {} <span class="comment">// null</span>
+          <span class="keyword">if</span> (!<span class="keyword"
+            >undefined</span
+          >) {} <span class="comment">// undefined</span>
+          <span class="keyword">if</span> (!<span class="builtin">NaN</span>) {}
+          <span class="comment">// NaN</span>
+          <span class="keyword">if</span> (!<span class="number">0n</span>) {}
+          <span class="comment">// BigInt zero</span>
+        </div>
+
+        <h2>Interview QA</h2>
+
+        <div class="qa-box">
+          <strong>Q: Difference between == and ===?</strong>
+          <p style="margin-top: 10px">
+            <strong>A:</strong> == compares values with type coercion (loose
+            equality). === compares values AND types (strict equality).
+          </p>
+        </div>
+
+        <div class="qa-box">
+          <strong>Q: How to check for null safely?</strong>
+          <p style="margin-top: 10px">
+            <strong>A:</strong> Use strict equality:
+            <code>value === null</code>. Don't use typeof for null!
+          </p>
+        </div>
+
+        <div class="qa-box">
+          <strong>Q: Primitive vs Object comparison?</strong>
+          <p style="margin-top: 10px">
+            <strong>A:</strong> Primitives are compared by value:
+            <code>5 === 5</code>. Objects are compared by reference:
+            <code>[] !== []</code> (different objects).
+          </p>
+        </div>
+
+        <div class="page-nav">
+          <a href="../index.html" class="nav-btn">Previous: Home</a>
+          <a href="hoisting.html" class="nav-btn">Next: Hoisting</a>
+        </div>
+      </div>
+    </main>
+
+    <script src="../js/main.js"></script>
+  </body>
+</html>

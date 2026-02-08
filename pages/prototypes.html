@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Prototypes - JavaScript Mastery</title>
+    <link rel="stylesheet" href="../css/style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Segoe%20UI:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="nav-brand"><i class="fab fa-js"></i> JS Mastery</div>
+      <ul class="nav-links">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../index.html#topics">Topics</a></li>
+        <li><a href="cheatsheet.html" target="_blank">Cheatsheet</a></li>
+      </ul>
+      <button id="themeToggle" class="theme-toggle">Night Mode</button>
+    </nav>
+
+    <main class="page-content">
+      <div class="container">
+        <div class="breadcrumb">
+          <a href="../index.html">Home</a>
+          <span>/</span>
+          <span>Prototypes</span>
+        </div>
+
+        <h1>Prototypes in JavaScript</h1>
+
+        <h2>What is a Prototype?</h2>
+        <p>
+          A prototype is a <strong>fallback object</strong> that JavaScript uses
+          to look up properties/methods that don't exist on an object directly.
+        </p>
+
+        <div class="rule-box">
+          <strong>Real-World Analogy:</strong>
+          <p style="margin-top: 8px">
+            Think of a prototype like a backup phone book. If you can't find a
+            number in your own contacts, you check the prototype's contacts!
+          </p>
+        </div>
+
+        <h2>Prototype Chain</h2>
+        <div class="code-block">
+          <span class="keyword">let</span>
+          <span class="variable">person</span> = {
+          <span class="property">name</span>:
+          <span class="string">"Sumit"</span>
+          };
+          <span class="function">console</span>.<span class="function">log</span
+          >(<span class="variable">person</span>.<span class="property"
+            >name</span
+          >); <span class="comment">// "Sumit" - own property</span>
+          <span class="function">console</span>.<span class="function">log</span
+          >(<span class="variable">person</span>.<span class="property"
+            >toString</span
+          >());
+          <span class="comment">// "[object Object]" - from prototype!</span>
+          <span class="function">console</span>.<span class="function">log</span
+          >(<span class="variable">person</span>.<span class="property"
+            >hasOwnProperty</span
+          >(<span class="string">"name"</span>));
+          <span class="comment">// true</span>
+          <span class="function">console</span>.<span class="function">log</span
+          >(<span class="variable">person</span>.<span class="property"
+            >hasOwnProperty</span
+          >(<span class="string">"toString"</span>));
+          <span class="comment">// false - from prototype</span>
+        </div>
+
+        <h2>Prototype Methods</h2>
+
+        <h3>Object.create()</h3>
+        <div class="code-block">
+          <span class="keyword">let</span>
+          <span class="variable">animal</span> = {
+          <span class="property">eat</span>:
+          <span class="keyword">function</span>() {
+          <span class="function">console</span>.<span class="function">log</span
+          >(<span class="string">"eating..."</span>); } };
+          <span class="keyword">let</span>
+          <span class="variable">rabbit</span> =
+          <span class="builtin">Object</span>.<span class="function"
+            >create</span
+          >(<span class="variable">animal</span>);
+          <span class="variable">rabbit</span>.<span class="property">hop</span>
+          = <span class="keyword">function</span>() {
+          <span class="function">console</span>.<span class="function">log</span
+          >(<span class="string">"hopping..."</span>); };
+          <span class="variable">rabbit</span>.<span class="function">hop</span
+          >(); <span class="comment">// "hopping..." - own method</span>
+          <span class="variable">rabbit</span>.<span class="function">eat</span
+          >(); <span class="comment">// "eating..." - inherited method</span>
+        </div>
+
+        <h3>Prototype Property</h3>
+        <div class="code-block">
+          <span class="keyword">function</span>
+          <span class="function">Person</span>(<span class="variable">name</span
+          >) { <span class="keyword">this</span>.<span class="property"
+            >name</span
+          >
+          = <span class="variable">name</span>; }
+          <span class="variable">Person</span>.<span class="property"
+            >prototype</span
+          >.<span class="property">greet</span> =
+          <span class="keyword">function</span>() {
+          <span class="function">console</span>.<span class="function">log</span
+          >(<span class="string">"Hello, I'm "</span> +
+          <span class="keyword">this</span>.<span class="property">name</span>);
+          };
+
+          <span class="keyword">let</span> <span class="variable">sumit</span> =
+          <span class="keyword">new</span>
+          <span class="function">Person</span>(<span class="string"
+            >"Sumit"</span
+          >); <span class="variable">sumit</span>.<span class="function"
+            >greet</span
+          >(); <span class="comment">// "Hello, I'm Sumit"</span>
+          <span class="function">console</span>.<span class="function">log</span
+          >(<span class="variable">sumit</span>.<span class="property"
+            >__proto__</span
+          >
+          === <span class="variable">Person</span>.<span class="property"
+            >prototype</span
+          >); <span class="comment">// true</span>
+        </div>
+
+        <h2>Class Syntax (ES6)</h2>
+        <div class="code-block">
+          <span class="keyword">class</span>
+          <span class="function">Person</span> {
+          <span class="keyword">constructor</span>(<span class="variable"
+            >name</span
+          >) { <span class="keyword">this</span>.<span class="property"
+            >name</span
+          >
+          = <span class="variable">name</span>; }
+          <span class="function">greet</span>() {
+          <span class="function">console</span>.<span class="function">log</span
+          >(<span class="string">"Hello, I'm "</span> +
+          <span class="keyword">this</span>.<span class="property">name</span>);
+          } }
+
+          <span class="keyword">let</span> <span class="variable">priya</span> =
+          <span class="keyword">new</span>
+          <span class="function">Person</span>(<span class="string"
+            >"Priya"</span
+          >); <span class="variable">priya</span>.<span class="function"
+            >greet</span
+          >(); <span class="comment">// "Hello, I'm Priya"</span>
+          <span class="function">console</span>.<span class="function">log</span
+          >(<span class="variable">priya</span>.<span class="property"
+            >__proto__</span
+          >
+          === <span class="function">Person</span>.<span class="property"
+            >prototype</span
+          >); <span class="comment">// true</span>
+        </div>
+
+        <h2>Inheritance</h2>
+        <div class="code-block">
+          <span class="keyword">class</span>
+          <span class="function">Animal</span> {
+          <span class="keyword">constructor</span>(<span class="variable"
+            >name</span
+          >) { <span class="keyword">this</span>.<span class="property"
+            >name</span
+          >
+          = <span class="variable">name</span>; }
+          <span class="function">speak</span>() {
+          <span class="function">console</span>.<span class="function">log</span
+          >(<span class="variable">name</span> +
+          <span class="string">" makes a sound"</span>); } }
+
+          <span class="keyword">class</span> <span class="function">Dog</span>
+          <span class="keyword">extends</span>
+          <span class="function">Animal</span> {
+          <span class="function">speak</span>() {
+          <span class="function">console</span>.<span class="function">log</span
+          >(<span class="keyword">this</span>.<span class="property">name</span>
+          + <span class="string">" barks!"</span>); } }
+
+          <span class="keyword">let</span> <span class="variable">dog</span> =
+          <span class="keyword">new</span>
+          <span class="function">Dog</span>(<span class="string">"Buddy"</span
+          >); <span class="variable">dog</span>.<span class="function"
+            >speak</span
+          >(); <span class="comment">// "Buddy barks!"</span>
+        </div>
+
+        <h2>Interview QA</h2>
+
+        <div class="qa-box">
+          <strong>Q: What is prototype-based inheritance?</strong>
+          <p style="margin-top: 10px">
+            <strong>A:</strong> JS objects inherit directly from other objects
+            through their prototype chain. Each object has a [[Prototype]] link
+            to its parent.
+          </p>
+        </div>
+
+        <div class="qa-box">
+          <strong>Q: Difference between __proto__ and prototype?</strong>
+          <p style="margin-top: 10px">
+            <strong>A:</strong> prototype is a property of constructor functions
+            used with new. __proto__ is the actual prototype reference in any
+            object. They are related but serve different purposes.
+          </p>
+        </div>
+
+        <div class="qa-box">
+          <strong>Q: How does property lookup work?</strong>
+          <p style="margin-top: 10px">
+            <strong>A:</strong> JS first checks if property exists on the
+            object. If not, it checks the prototype, then the prototype's
+            prototype, until null. This is the prototype chain.
+          </p>
+        </div>
+
+        <div class="page-nav">
+          <a href="this-keyword.html" class="nav-btn">Previous: This Keyword</a>
+          <a href="array-methods.html" class="nav-btn">Next: Array Methods</a>
+        </div>
+      </div>
+    </main>
+
+    <script src="../js/main.js"></script>
+  </body>
+</html>

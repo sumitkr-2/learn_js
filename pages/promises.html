@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Promises - JavaScript Mastery</title>
+    <link rel="stylesheet" href="../css/style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Segoe%20UI:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="nav-brand"><i class="fab fa-js"></i> JS Mastery</div>
+      <ul class="nav-links">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../index.html#topics">Topics</a></li>
+        <li><a href="cheatsheet.html" target="_blank">Cheatsheet</a></li>
+      </ul>
+      <button id="themeToggle" class="theme-toggle">Night Mode</button>
+    </nav>
+
+    <main class="page-content">
+      <div class="container">
+        <div class="breadcrumb">
+          <a href="../index.html">Home</a>
+          <span>/</span>
+          <span>Promises</span>
+        </div>
+
+        <h1>Promises in JavaScript</h1>
+
+        <h2>What is a Promise?</h2>
+        <p>
+          A Promise is an object representing the
+          <strong>eventual completion or failure</strong> of an asynchronous
+          operation.
+        </p>
+
+        <div class="rule-box">
+          <strong>Real-World Analogy:</strong>
+          <p style="margin-top: 8px">
+            Ordering food at a restaurant - you get a receipt (Promise) that
+            guarantees your food WILL come (resolve) or you'll be notified if
+            unavailable (reject)!
+          </p>
+        </div>
+
+        <h2>Promise States</h2>
+        <table class="status-table">
+          <tr>
+            <th>State</th>
+            <th>Meaning</th>
+            <th>Result</th>
+          </tr>
+          <tr>
+            <td><strong>Pending</strong></td>
+            <td>Initial state - waiting</td>
+            <td>None yet</td>
+          </tr>
+          <tr>
+            <td><strong>Fulfilled</strong></td>
+            <td>Operation succeeded</td>
+            <td>Value from resolve()</td>
+          </tr>
+          <tr>
+            <td><strong>Rejected</strong></td>
+            <td>Operation failed</td>
+            <td>Error from reject()</td>
+          </tr>
+        </table>
+
+        <h3>Creating a Promise</h3>
+        <div class="code-block">
+          <span class="keyword">const</span>
+          <span class="variable">myPromise</span> =
+          <span class="keyword">new</span>
+          <span class="function">Promise</span>(<span class="keyword"
+            >function</span
+          >(<span class="variable">resolve</span>,
+          <span class="variable">reject</span>) {
+          <span class="keyword">const</span>
+          <span class="variable">success</span> =
+          <span class="keyword">true</span>;
+          <span class="keyword">if</span> (<span class="variable">success</span
+          >) { <span class="variable">resolve</span>(<span class="string"
+            >"Operation completed!"</span
+          >); } <span class="keyword">else</span> {
+          <span class="variable">reject</span>(<span class="keyword">new</span>
+          <span class="builtin">Error</span>(<span class="string"
+            >"Failed!"</span
+          >)); } });
+        </div>
+
+        <h2>Consuming Promises</h2>
+        <div class="code-block">
+          <span class="comment">// .then() - runs on resolve</span>
+          <span class="comment">// .catch() - runs on reject</span>
+          <span class="comment">// .finally() - always runs</span>
+          <span class="variable">myPromise</span>.<span class="function"
+            >then</span
+          >(<span class="keyword">function</span>(<span class="variable"
+            >result</span
+          >) { <span class="function">console</span>.<span class="function"
+            >log</span
+          >(<span class="string">"Success:"</span>,
+          <span class="variable">result</span>); }).<span class="function"
+            >catch</span
+          >(<span class="keyword">function</span>(<span class="variable"
+            >error</span
+          >) { <span class="function">console</span>.<span class="function"
+            >error</span
+          >(<span class="string">"Error:"</span>,
+          <span class="variable">error</span>.<span class="property"
+            >message</span
+          >); }).<span class="function">finally</span>(<span class="keyword"
+            >function</span
+          >() { <span class="function">console</span>.<span class="function"
+            >log</span
+          >(<span class="string">"Always runs"</span>); });
+        </div>
+
+        <h2>Promise Chaining</h2>
+        <p>Execute multiple async operations sequentially.</p>
+        <div class="code-block">
+          <span class="keyword">const</span>
+          <span class="variable">apiCall</span> =
+          <span class="keyword">new</span>
+          <span class="function">Promise</span>(<span class="variable"
+            >resolve</span
+          >
+          => <span class="function">setTimeout</span>(() =>
+          <span class="variable">resolve</span>(<span class="number">10</span>),
+          <span class="number">500</span>));
+
+          <span class="variable">apiCall</span>.<span class="function"
+            >then</span
+          >(<span class="keyword">function</span>(<span class="variable"
+            >num</span
+          >) { <span class="function">console</span>.<span class="function"
+            >log</span
+          >(<span class="string">"Step 1:"</span>,
+          <span class="variable">num</span>); <span class="comment">// 10</span>
+          <span class="keyword">return</span>
+          <span class="variable">num</span> * <span class="number">2</span>;
+          }).<span class="function">then</span>(<span class="keyword"
+            >function</span
+          >(<span class="variable">num</span>) {
+          <span class="function">console</span>.<span class="function">log</span
+          >(<span class="string">"Step 2:"</span>,
+          <span class="variable">num</span>); <span class="comment">// 20</span>
+          <span class="keyword">return</span>
+          <span class="variable">num</span> + <span class="number">5</span>;
+          }).<span class="function">then</span>(<span class="keyword"
+            >function</span
+          >(<span class="variable">num</span>) {
+          <span class="function">console</span>.<span class="function">log</span
+          >(<span class="string">"Step 3:"</span>,
+          <span class="variable">num</span>);
+          <span class="comment">// 25</span> }).<span class="function"
+            >catch</span
+          >(<span class="keyword">function</span>(<span class="variable"
+            >error</span
+          >) { <span class="function">console</span>.<span class="function"
+            >error</span
+          >(<span class="variable">error</span>); });
+        </div>
+
+        <div class="rule-box">
+          <strong>Important:</strong> Don't forget to return values or promises
+          in .then() for chaining to work!
+        </div>
+
+        <h2>Advanced Promise Methods</h2>
+
+        <h3>1. Promise.all() - All Must Succeed</h3>
+        <p>Wait for ALL promises to resolve. Fails fast if ANY rejects.</p>
+        <div class="code-block">
+          <span class="keyword">const</span> <span class="variable">p1</span> =
+          <span class="function">Promise</span>.<span class="function"
+            >resolve</span
+          >(<span class="number">1</span>); <span class="keyword">const</span>
+          <span class="variable">p2</span> =
+          <span class="function">Promise</span>.<span class="function"
+            >resolve</span
+          >(<span class="number">2</span>); <span class="keyword">const</span>
+          <span class="variable">p3</span> =
+          <span class="function">Promise</span>.<span class="function"
+            >resolve</span
+          >(<span class="number">3</span>);
+
+          <span class="function">Promise</span>.<span class="function">all</span
+          >([<span class="variable">p1</span>, <span class="variable">p2</span>,
+          <span class="variable">p3</span>]).<span class="function">then</span
+          >(<span class="keyword">function</span>(<span class="variable"
+            >results</span
+          >) { <span class="function">console</span>.<span class="function"
+            >log</span
+          >(<span class="variable">results</span>);
+          <span class="comment">// [1, 2, 3]</span> }).<span class="function"
+            >catch</span
+          >(<span class="keyword">function</span>(<span class="variable"
+            >error</span
+          >) {
+          <span class="comment">// Runs if ANY promise rejects</span>
+          });
+        </div>
+
+        <h3>2. Promise.race() - First One Wins</h3>
+        <p>Returns the first promise that settles (resolves or rejects).</p>
+        <div class="code-block">
+          <span class="keyword">const</span>
+          <span class="variable">slow</span> = <span class="keyword">new</span>
+          <span class="function">Promise</span>(<span class="variable"
+            >resolve</span
+          >
+          => <span class="function">setTimeout</span>(<span class="variable"
+            >resolve</span
+          >, <span class="number">2000</span>,
+          <span class="string">"slow"</span>));
+          <span class="keyword">const</span>
+          <span class="variable">fast</span> = <span class="keyword">new</span>
+          <span class="function">Promise</span>(<span class="variable"
+            >resolve</span
+          >
+          => <span class="function">setTimeout</span>(<span class="variable"
+            >resolve</span
+          >, <span class="number">500</span>,
+          <span class="string">"fast"</span>));
+
+          <span class="function">Promise</span>.<span class="function"
+            >race</span
+          >([<span class="variable">slow</span>,
+          <span class="variable">fast</span>]).<span class="function">then</span
+          >(<span class="keyword">function</span>(<span class="variable"
+            >result</span
+          >) { <span class="function">console</span>.<span class="function"
+            >log</span
+          >(<span class="variable">result</span>);
+          <span class="comment">// "fast" - first to settle</span>
+          });
+        </div>
+
+        <h3>3. Promise.allSettled() - Get All Results</h3>
+        <p>Wait for ALL promises to settle. Returns array of outcomes.</p>
+        <div class="code-block">
+          <span class="keyword">const</span>
+          <span class="variable">success</span> =
+          <span class="function">Promise</span>.<span class="function"
+            >resolve</span
+          >(<span class="string">"Done"</span>);
+          <span class="keyword">const</span>
+          <span class="variable">failure</span> =
+          <span class="function">Promise</span>.<span class="function"
+            >reject</span
+          >(<span class="string">"Failed"</span>);
+
+          <span class="function">Promise</span>.<span class="function"
+            >allSettled</span
+          >([<span class="variable">success</span>,
+          <span class="variable">failure</span>]).<span class="function"
+            >then</span
+          >(<span class="keyword">function</span>(<span class="variable"
+            >results</span
+          >) { <span class="function">console</span>.<span class="function"
+            >log</span
+          >(<span class="variable">results</span>);
+          <span class="comment">// [</span>
+          <span class="comment">// {status: 'fulfilled', value: 'Done'},</span>
+          <span class="comment">// {status: 'rejected', reason: 'Failed'}</span>
+          <span class="comment">// ]</span>
+          });
+        </div>
+
+        <h3>4. Promise.any() - First Fulfilled Wins</h3>
+        <p>
+          Returns the first FULFILLED promise. Ignores rejections until one
+          succeeds.
+        </p>
+        <div class="code-block">
+          <span class="keyword">const</span>
+          <span class="variable">fail1</span> =
+          <span class="function">Promise</span>.<span class="function"
+            >reject</span
+          >(<span class="string">"Error 1"</span>);
+          <span class="keyword">const</span>
+          <span class="variable">fail2</span> =
+          <span class="function">Promise</span>.<span class="function"
+            >reject</span
+          >(<span class="string">"Error 2"</span>);
+          <span class="keyword">const</span>
+          <span class="variable">succeed</span> =
+          <span class="function">Promise</span>.<span class="function"
+            >resolve</span
+          >(<span class="string">"Success!"</span>);
+
+          <span class="function">Promise</span>.<span class="function">any</span
+          >([<span class="variable">fail1</span>,
+          <span class="variable">fail2</span>,
+          <span class="variable">succeed</span>]).<span class="function"
+            >then</span
+          >(<span class="keyword">function</span>(<span class="variable"
+            >result</span
+          >) { <span class="function">console</span>.<span class="function"
+            >log</span
+          >(<span class="variable">result</span>);
+          <span class="comment">// "Success!"</span>
+          });
+        </div>
+
+        <h2>Promise Methods Comparison</h2>
+        <table class="status-table">
+          <tr>
+            <th>Method</th>
+            <th>Behavior</th>
+            <th>Use Case</th>
+          </tr>
+          <tr>
+            <td>Promise.all()</td>
+            <td>Fails if ANY fails</td>
+            <td>All required</td>
+          </tr>
+          <tr>
+            <td>Promise.allSettled()</td>
+            <td>Always succeeds</td>
+            <td>Get all results</td>
+          </tr>
+          <tr>
+            <td>Promise.race()</td>
+            <td>First settles wins</td>
+            <td>Timeout</td>
+          </tr>
+          <tr>
+            <td>Promise.any()</td>
+            <td>First fulfills wins</td>
+            <td>First server</td>
+          </tr>
+        </table>
+
+        <h2>Interview QA</h2>
+
+        <div class="qa-box">
+          <strong>Q: What is a Promise in JavaScript?</strong>
+          <p style="margin-top: 10px">
+            <strong>A:</strong> A Promise is an object representing the eventual
+            completion or failure of an asynchronous operation. It has three
+            states: pending, fulfilled, and rejected.
+          </p>
+        </div>
+
+        <div class="qa-box">
+          <strong>Q: Promise.all() vs Promise.allSettled()?</strong>
+          <p style="margin-top: 10px">
+            <strong>A:</strong> Promise.all() fails fast (rejects if ANY promise
+            rejects). Promise.allSettled() always succeeds and returns an array
+            describing each promise's outcome.
+          </p>
+        </div>
+
+        <div class="qa-box">
+          <strong>Q: What will be the output?</strong>
+          <div class="code-block">
+            <span class="keyword">const</span>
+            <span class="variable">promise</span> =
+            <span class="keyword">new</span>
+            <span class="function">Promise</span>((<span class="variable"
+              >resolve</span
+            >, <span class="variable">reject</span>) => {
+            <span class="variable">resolve</span>(<span class="string">"A"</span
+            >); <span class="variable">reject</span>(<span class="string"
+              >"B"</span
+            >); <span class="variable">resolve</span>(<span class="string"
+              >"C"</span
+            >); }); <span class="variable">promise</span>.<span class="function"
+              >then</span
+            >(<span class="function">console</span>.<span class="function"
+              >log</span
+            >).<span class="function">catch</span>(<span class="function"
+              >console</span
+            >.<span class="function">error</span>);
+          </div>
+          <p style="margin-top: 10px">
+            <strong>A:</strong> "A" - Once settled, a promise can't change
+            state!
+          </p>
+        </div>
+
+        <div class="page-nav">
+          <a href="execution-context.html" class="nav-btn"
+            >Previous: Execution Context</a
+          >
+          <a href="async-await.html" class="nav-btn">Next: Async/Await</a>
+        </div>
+      </div>
+    </main>
+
+    <script src="../js/main.js"></script>
+  </body>
+</html>

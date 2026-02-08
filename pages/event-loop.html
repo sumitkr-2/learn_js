@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Event Loop - JavaScript Mastery</title>
+    <link rel="stylesheet" href="../css/style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Segoe%20UI:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="nav-brand"><i class="fab fa-js"></i> JS Mastery</div>
+      <ul class="nav-links">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../index.html#topics">Topics</a></li>
+        <li><a href="cheatsheet.html" target="_blank">Cheatsheet</a></li>
+      </ul>
+      <button id="themeToggle" class="theme-toggle">Night Mode</button>
+    </nav>
+
+    <main class="page-content">
+      <div class="container">
+        <div class="breadcrumb">
+          <a href="../index.html">Home</a>
+          <span>/</span>
+          <span>Event Loop</span>
+        </div>
+
+        <h1>Event Loop in JavaScript</h1>
+
+        <h2>What is the Event Loop?</h2>
+        <p>
+          The Event Loop allows JavaScript to perform
+          <strong>non-blocking operations</strong> despite being
+          single-threaded. It coordinates async operations!
+        </p>
+
+        <div class="rule-box">
+          <strong>Real-World Analogy:</strong>
+          <p style="margin-top: 8px">
+            You're a waiter (single-threaded) at a restaurant. While one dish
+            cooks (async), you can take other orders. The Event Loop is like the
+            manager telling you when dishes are ready!
+          </p>
+        </div>
+
+        <h2>Key Components</h2>
+        <table class="status-table">
+          <tr>
+            <th>Component</th>
+            <th>Description</th>
+          </tr>
+          <tr>
+            <td><strong>Call Stack</strong></td>
+            <td>Tracks function execution (LIFO - Last In, First Out)</td>
+          </tr>
+          <tr>
+            <td><strong>Web APIs</strong></td>
+            <td>Browser features: setTimeout, fetch, DOM events</td>
+          </tr>
+          <tr>
+            <td><strong>Callback Queue</strong></td>
+            <td>Queue for regular callbacks (setTimeout, etc.)</td>
+          </tr>
+          <tr>
+            <td><strong>Microtask Queue</strong></td>
+            <td>Queue for Promises (higher priority)</td>
+          </tr>
+          <tr>
+            <td><strong>Event Loop</strong></td>
+            <td>Moves callbacks to stack when Call Stack is empty</td>
+          </tr>
+        </table>
+
+        <h2>How It Works</h2>
+        <div class="code-block">
+          <span class="function">console</span>.<span class="function">log</span
+          >(<span class="string">"Start"</span>);
+          <span class="function">setTimeout</span>(<span class="keyword"
+            >function</span
+          >() { <span class="function">console</span>.<span class="function"
+            >log</span
+          >(<span class="string">"Timeout 1"</span>); }, 0);
+          <span class="function">setTimeout</span>(<span class="keyword"
+            >function</span
+          >() { <span class="function">console</span>.<span class="function"
+            >log</span
+          >(<span class="string">"Timeout 2"</span>); }, 0);
+          <span class="function">console</span>.<span class="function">log</span
+          >(<span class="string">"End"</span>);
+          <span class="comment">// Output order:</span>
+          <span class="comment">// 1. "Start"</span>
+          <span class="comment">// 2. "End"</span>
+          <span class="comment">// 3. "Timeout 1"</span>
+          <span class="comment">// 4. "Timeout 2"</span>
+          <span class="comment">// Why? setTimeout goes to Web API first!</span>
+        </div>
+
+        <h2>Microtask vs Macrotask Queue</h2>
+        <p><strong>Microtasks have HIGHER priority!</strong></p>
+
+        <table class="status-table">
+          <tr>
+            <th>Microtasks (High Priority)</th>
+            <th>Macrotasks (Low Priority)</th>
+          </tr>
+          <tr>
+            <td>Promise.then/catch/finally</td>
+            <td>setTimeout/setInterval</td>
+          </tr>
+          <tr>
+            <td>MutationObserver</td>
+            <td>UI rendering</td>
+          </tr>
+          <tr>
+            <td>queueMicrotask()</td>
+            <td>I/O operations</td>
+          </tr>
+          <tr>
+            <td>Async/await (after await)</td>
+            <td>Event handlers</td>
+          </tr>
+        </table>
+
+        <h2>Execution Order</h2>
+        <div class="code-block">
+          <span class="function">console</span>.<span class="function">log</span
+          >(<span class="string">"Start"</span>);
+          <span class="function">setTimeout</span>(<span class="keyword"
+            >function</span
+          >() { <span class="function">console</span>.<span class="function"
+            >log</span
+          >(<span class="string">"setTimeout (macrotask)"</span>); }, 0);
+          <span class="keyword">new</span>
+          <span class="function">Promise</span>(<span class="keyword"
+            >function</span
+          >(r) { r(); }).<span class="function">then</span>(<span
+            class="keyword"
+            >function</span
+          >() { <span class="function">console</span>.<span class="function"
+            >log</span
+          >(<span class="string">"Promise (microtask)"</span>); });
+          <span class="function">console</span>.<span class="function">log</span
+          >(<span class="string">"End"</span>);
+          <span class="comment">// Output:</span>
+          <span class="comment">// 1. "Start"</span>
+          <span class="comment">// 2. "End"</span>
+          <span class="comment">// 3. "Promise (microtask)"</span>
+          <span class="comment">// 4. "setTimeout"</span>
+          <span class="comment">// Microtasks run BEFORE next macrotask!</span>
+        </div>
+
+        <h2>Event Loop Process</h2>
+        <ol style="margin-left: 20px">
+          <li>Execute all synchronous code (Call Stack)</li>
+          <li>Process ALL microtasks (Promise callbacks)</li>
+          <li>Render UI (if needed)</li>
+          <li>Take ONE macrotask from queue</li>
+          <li>Repeat from step 2</li>
+        </ol>
+
+        <h2>Interview Q&A</h2>
+
+        <div class="qa-box">
+          <strong>Q: Why is JavaScript called single-threaded?</strong>
+          <p style="margin-top: 10px">
+            <strong>A:</strong> JavaScript has only ONE Call Stack, meaning it
+            can execute ONE piece of code at a time. However, it handles async
+            operations through Web APIs and the Event Loop.
+          </p>
+        </div>
+
+        <div class="qa-box">
+          <strong>Q: Microtask vs Callback Queue?</strong>
+          <p style="margin-top: 10px">
+            <strong>A:</strong> Microtask Queue (higher priority) holds Promises
+            and is emptied completely before any macrotasks run. Callback Queue
+            (lower priority) holds setTimeout.
+          </p>
+        </div>
+
+        <div class="qa-box">
+          <strong>Q: What will be the output?</strong>
+          <div class="code-block">
+            <span class="function">console</span>.<span class="function"
+              >log</span
+            >(<span class="string">"A"</span>); <span class="keyword">new</span>
+            <span class="function">Promise</span>(<span class="keyword"
+              >function</span
+            >(r) { r(); }).<span class="function">then</span>(<span
+              class="keyword"
+              >function</span
+            >() { <span class="function">console</span>.<span class="function"
+              >log</span
+            >(<span class="string">"B"</span>); });
+            <span class="function">console</span>.<span class="function"
+              >log</span
+            >(<span class="string">"C"</span>);
+          </div>
+          <p style="margin-top: 10px">
+            <strong>A:</strong> A, C, B (microtask runs after sync code)
+          </p>
+        </div>
+
+        <div class="page-nav">
+          <a href="async-await.html" class="nav-btn">Previous: Async/Await</a>
+          <a href="this-keyword.html" class="nav-btn">Next: This Keyword</a>
+        </div>
+      </div>
+    </main>
+
+    <script src="../js/main.js"></script>
+  </body>
+</html>

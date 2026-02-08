@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>This Keyword - JavaScript Mastery</title>
+    <link rel="stylesheet" href="../css/style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Segoe%20UI:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="nav-brand"><i class="fab fa-js"></i> JS Mastery</div>
+      <ul class="nav-links">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../index.html#topics">Topics</a></li>
+        <li><a href="cheatsheet.html" target="_blank">Cheatsheet</a></li>
+      </ul>
+      <button id="themeToggle" class="theme-toggle">Night Mode</button>
+    </nav>
+
+    <main class="page-content">
+      <div class="container">
+        <div class="breadcrumb">
+          <a href="../index.html">Home</a>
+          <span>/</span>
+          <span>This Keyword</span>
+        </div>
+
+        <h1>The 'this' Keyword</h1>
+
+        <h2>What is 'this'?</h2>
+        <p>
+          <code>this</code> refers to the <strong>context</strong> in which a
+          function is called. Its value depends on HOW the function is called!
+        </p>
+
+        <div class="rule-box">
+          <strong>Real-World Analogy:</strong>
+          <p style="margin-top: 8px">
+            "I" means different people in different situations. In a classroom,
+            "I" = student. At home, "I" = you. Similarly,
+            <code>this</code> means different things depending on context!
+          </p>
+        </div>
+
+        <h2>'this' in Different Contexts</h2>
+        <table class="status-table">
+          <tr>
+            <th>Context</th>
+            <th>Value of this</th>
+          </tr>
+          <tr>
+            <td><strong>Global</strong></td>
+            <td>Global object (window/global)</td>
+          </tr>
+          <tr>
+            <td><strong>Method Call</strong></td>
+            <td>The object containing the method</td>
+          </tr>
+          <tr>
+            <td><strong>Simple Call</strong></td>
+            <td>Global or undefined (strict)</td>
+          </tr>
+          <tr>
+            <td><strong>Arrow Function</strong></td>
+            <td>Lexical scope's this</td>
+          </tr>
+          <tr>
+            <td><strong>new Keyword</strong></td>
+            <td>Newly created object</td>
+          </tr>
+        </table>
+
+        <h2>Method Calls</h2>
+        <div class="code-block">
+          <span class="comment">// Method call - 'this' is the object</span>
+          <span class="keyword">const</span>
+          <span class="variable">person</span> = {
+          <span class="property">name</span>:
+          <span class="string">"Sumit"</span>,
+          <span class="property">greet</span>:
+          <span class="keyword">function</span>() {
+          <span class="function">console</span>.<span class="function">log</span
+          >(<span class="string">"Hello, I'm "</span> +
+          <span class="keyword">this</span>.<span class="property">name</span>);
+          } }; <span class="variable">person</span>.<span class="function"
+            >greet</span
+          >(); <span class="comment">// "Hello, I'm Sumit"</span>
+          <span class="comment">// 'this' = person object</span>
+        </div>
+
+        <h2>Common Pitfall</h2>
+
+        <div class="comparison-grid">
+          <div class="comparison-item">
+            <h4>Problem</h4>
+            <div class="code-block">
+              <span class="keyword">const</span>
+              <span class="variable">greetFn</span> =
+              <span class="variable">person</span>.<span class="property"
+                >greet</span
+              >; <span class="variable">greetFn</span>();
+              <span class="comment">// "Hello, I'm undefined"</span>
+              <span class="comment">// 'this' is now global object!</span>
+            </div>
+          </div>
+          <div class="comparison-item">
+            <h4>Solution - bind()</h4>
+            <div class="code-block">
+              <span class="keyword">const</span>
+              <span class="variable">boundGreet</span> =
+              <span class="variable">person</span>.<span class="property"
+                >greet</span
+              >.<span class="function">bind</span>(<span class="variable"
+                >person</span
+              >); <span class="variable">boundGreet</span>();
+              <span class="comment">// "Hello, I'm Sumit"</span>
+            </div>
+          </div>
+        </div>
+
+        <h2>call(), apply(), bind()</h2>
+        <div class="code-block">
+          <span class="keyword">function</span>
+          <span class="function">introduce</span>(<span class="variable"
+            >greeting</span
+          >, <span class="variable">punctuation</span>) {
+          <span class="function">console</span>.<span class="function">log</span
+          >(<span class="variable">greeting</span> +
+          <span class="string">", I'm "</span> +
+          <span class="keyword">this</span>.<span class="property">name</span> +
+          <span class="variable">punctuation</span>); }
+
+          <span class="keyword">const</span>
+          <span class="variable">person1</span> = {
+          <span class="property">name</span>:
+          <span class="string">"Sumit"</span> };
+          <span class="keyword">const</span>
+          <span class="variable">person2</span> = {
+          <span class="property">name</span>:
+          <span class="string">"Priya"</span> };
+
+          <span class="function">introduce</span>.<span class="function"
+            >call</span
+          >(<span class="variable">person1</span>,
+          <span class="string">"Hello"</span>, <span class="string">"!"</span>);
+          <span class="comment">// Hello, I'm Sumit!</span>
+          <span class="function">introduce</span>.<span class="function"
+            >apply</span
+          >(<span class="variable">person2</span>, [<span class="string"
+            >"Hi"</span
+          >, <span class="string">"."</span>]);
+          <span class="comment">// Hi, I'm Priya.</span>
+
+          <span class="keyword">const</span>
+          <span class="variable">bound</span> =
+          <span class="function">introduce</span>.<span class="function"
+            >bind</span
+          >(<span class="variable">person1</span>);
+          <span class="variable">bound</span>(<span class="string">"Hey"</span>,
+          <span class="string">"~"</span>);
+          <span class="comment">// Hey, I'm Sumit~</span>
+        </div>
+
+        <h2>Arrow Functions</h2>
+        <div class="code-block">
+          <span class="comment"
+            >// Regular function - 'this' depends on call</span
+          >
+          <span class="keyword">const</span>
+          <span class="variable">obj1</span> = {
+          <span class="property">name</span>:
+          <span class="string">"Sumit"</span>,
+          <span class="property">greet</span>:
+          <span class="keyword">function</span>() {
+          <span class="function">console</span>.<span class="function">log</span
+          >(<span class="keyword">this</span>.<span class="property">name</span
+          >); <span class="comment">// 'this' = obj1</span>
+          } };
+
+          <span class="comment">// Arrow function - 'this' is lexical</span>
+          <span class="keyword">const</span>
+          <span class="variable">obj2</span> = {
+          <span class="property">name</span>:
+          <span class="string">"Priya"</span>,
+          <span class="property">greet</span>: () => {
+          <span class="function">console</span>.<span class="function">log</span
+          >(<span class="keyword">this</span>.<span class="property">name</span
+          >); <span class="comment">// 'this' = outer scope</span>
+          } };
+
+          <span class="variable">obj1</span>.<span class="function">greet</span
+          >(); <span class="comment">// "Sumit"</span>
+          <span class="variable">obj2</span>.<span class="function">greet</span
+          >(); <span class="comment">// undefined</span>
+        </div>
+
+        <h2>Interview QA</h2>
+
+        <div class="qa-box">
+          <strong>Q: What determines the value of 'this'?</strong>
+          <p style="margin-top: 10px">
+            <strong>A:</strong> The value of <code>this</code> is determined by
+            HOW a function is called, not where it's defined.
+          </p>
+        </div>
+
+        <div class="qa-box">
+          <strong>Q: What will be the output?</strong>
+          <div class="code-block">
+            <span class="keyword">const</span>
+            <span class="variable">obj</span> = {
+            <span class="property">name</span>:
+            <span class="string">"JS"</span>,
+            <span class="property">getName</span>:
+            <span class="keyword">function</span>() {
+            <span class="keyword">const</span>
+            <span class="variable">arrow</span> = () =>
+            <span class="function">console</span>.<span class="function"
+              >log</span
+            >(<span class="keyword">this</span>.<span class="property"
+              >name</span
+            >); <span class="variable">arrow</span>(); } };
+            <span class="variable">obj</span>.<span class="function"
+              >getName</span
+            >();
+          </div>
+          <p style="margin-top: 10px">
+            <strong>A:</strong> "JS" (arrow inherits 'this' from method)
+          </p>
+        </div>
+
+        <div class="page-nav">
+          <a href="event-loop.html" class="nav-btn">Previous: Event Loop</a>
+          <a href="prototypes.html" class="nav-btn">Next: Prototypes</a>
+        </div>
+      </div>
+    </main>
+
+    <script src="../js/main.js"></script>
+  </body>
+</html>

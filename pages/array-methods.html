@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Array Methods - JavaScript Mastery</title>
+    <link rel="stylesheet" href="../css/style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Segoe%20UI:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="nav-brand"><i class="fab fa-js"></i> JS Mastery</div>
+      <ul class="nav-links">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../index.html#topics">Topics</a></li>
+        <li><a href="cheatsheet.html" target="_blank">Cheatsheet</a></li>
+      </ul>
+      <button id="themeToggle" class="theme-toggle">Night Mode</button>
+    </nav>
+
+    <main class="page-content">
+      <div class="container">
+        <div class="breadcrumb">
+          <a href="../index.html">Home</a>
+          <span>/</span>
+          <span>Array Methods</span>
+        </div>
+
+        <h1>Essential Array Methods</h1>
+
+        <h2>forEach - Loop Through</h2>
+        <p>Iterates over elements. Returns undefined.</p>
+        <div class="code-block">
+          <span class="keyword">const</span>
+          <span class="variable">numbers</span> = [<span class="number">1</span
+          >, <span class="number">2</span>, <span class="number">3</span>,
+          <span class="number">4</span>];
+          <span class="variable">numbers</span>.<span class="function"
+            >forEach</span
+          >(<span class="keyword">function</span>(<span class="variable"
+            >num</span
+          >, <span class="variable">index</span>) {
+          <span class="function">console</span>.<span class="function">log</span
+          >(<span class="variable">index</span> +
+          <span class="string">": "</span> + (<span class="variable">num</span>
+          * <span class="number">2</span>)); });
+          <span class="comment">// Output: "0: 2", "1: 4", "2: 6", "3: 8"</span>
+        </div>
+
+        <h2>map - Transform</h2>
+        <p>Creates NEW array with transformed elements.</p>
+        <div class="code-block">
+          <span class="keyword">const</span>
+          <span class="variable">numbers</span> = [<span class="number">1</span
+          >, <span class="number">2</span>, <span class="number">3</span>,
+          <span class="number">4</span>]; <span class="keyword">const</span>
+          <span class="variable">doubled</span> =
+          <span class="variable">numbers</span>.<span class="function">map</span
+          >(<span class="keyword">function</span>(<span class="variable"
+            >num</span
+          >) { <span class="keyword">return</span>
+          <span class="variable">num</span> * <span class="number">2</span>; });
+          <span class="function">console</span>.<span class="function">log</span
+          >(<span class="variable">doubled</span>);
+          <span class="comment">// [2, 4, 6, 8]</span>
+        </div>
+
+        <h2>filter - Select</h2>
+        <p>Creates NEW array with elements that pass the test.</p>
+        <div class="code-block">
+          <span class="keyword">const</span>
+          <span class="variable">numbers</span> = [<span class="number">1</span
+          >, <span class="number">2</span>, <span class="number">3</span>,
+          <span class="number">4</span>, <span class="number">5</span>,
+          <span class="number">6</span>]; <span class="keyword">const</span>
+          <span class="variable">evens</span> =
+          <span class="variable">numbers</span>.<span class="function"
+            >filter</span
+          >(<span class="keyword">function</span>(<span class="variable"
+            >num</span
+          >) { <span class="keyword">return</span>
+          <span class="variable">num</span> % <span class="number">2</span> ===
+          <span class="number">0</span>; });
+          <span class="function">console</span>.<span class="function">log</span
+          >(<span class="variable">evens</span>);
+          <span class="comment">// [2, 4, 6]</span>
+        </div>
+
+        <h2>reduce - Accumulate</h2>
+        <p>Reduces array to a single value.</p>
+        <div class="code-block">
+          <span class="keyword">const</span>
+          <span class="variable">numbers</span> = [<span class="number">1</span
+          >, <span class="number">2</span>, <span class="number">3</span>,
+          <span class="number">4</span>];
+          <span class="comment">// Sum</span>
+          <span class="keyword">const</span> <span class="variable">sum</span> =
+          <span class="variable">numbers</span>.<span class="function"
+            >reduce</span
+          >(<span class="keyword">function</span>(<span class="variable"
+            >acc</span
+          >, <span class="variable">num</span>) {
+          <span class="keyword">return</span>
+          <span class="variable">acc</span> + <span class="variable">num</span>;
+          }, <span class="number">0</span>);
+          <span class="function">console</span>.<span class="function">log</span
+          >(<span class="variable">sum</span>);
+          <span class="comment">// 10</span>
+
+          <span class="comment">// Max</span>
+          <span class="keyword">const</span> <span class="variable">max</span> =
+          <span class="variable">numbers</span>.<span class="function"
+            >reduce</span
+          >(<span class="keyword">function</span>(<span class="variable"
+            >acc</span
+          >, <span class="variable">num</span>) {
+          <span class="keyword">return</span>
+          <span class="builtin">Math</span>.<span class="function">max</span
+          >(<span class="variable">acc</span>,
+          <span class="variable">num</span>); }, <span class="number">0</span>);
+          <span class="function">console</span>.<span class="function">log</span
+          >(<span class="variable">max</span>);
+          <span class="comment">// 4</span>
+        </div>
+
+        <h2>find vs findIndex</h2>
+        <div class="code-block">
+          <span class="keyword">const</span>
+          <span class="variable">users</span> = [ {
+          <span class="property">id</span>: <span class="number">1</span>,
+          <span class="property">name</span>:
+          <span class="string">"Sumit"</span> }, {
+          <span class="property">id</span>: <span class="number">2</span>,
+          <span class="property">name</span>:
+          <span class="string">"Priya"</span> }, {
+          <span class="property">id</span>: <span class="number">3</span>,
+          <span class="property">name</span>:
+          <span class="string">"Amit"</span> } ];
+
+          <span class="comment">// find - returns first matching element</span>
+          <span class="keyword">const</span>
+          <span class="variable">user</span> =
+          <span class="variable">users</span>.<span class="function">find</span
+          >(<span class="keyword">function</span>(<span class="variable">u</span
+          >) { <span class="keyword">return</span>
+          <span class="variable">u</span>.<span class="property">id</span> ===
+          <span class="number">2</span>; });
+          <span class="function">console</span>.<span class="function">log</span
+          >(<span class="variable">user</span>);
+          <span class="comment">// { id: 2, name: "Priya" }</span>
+
+          <span class="comment">// findIndex - returns index</span>
+          <span class="keyword">const</span>
+          <span class="variable">index</span> =
+          <span class="variable">users</span>.<span class="function"
+            >findIndex</span
+          >(<span class="keyword">function</span>(<span class="variable">u</span
+          >) { <span class="keyword">return</span>
+          <span class="variable">u</span>.<span class="property">name</span> ===
+          <span class="string">"Priya"</span>; });
+          <span class="function">console</span>.<span class="function">log</span
+          >(<span class="variable">index</span>);
+          <span class="comment">// 1</span>
+        </div>
+
+        <h2>some vs every</h2>
+        <div class="code-block">
+          <span class="keyword">const</span>
+          <span class="variable">numbers</span> = [<span class="number">2</span
+          >, <span class="number">4</span>, <span class="number">6</span>,
+          <span class="number">8</span>];
+
+          <span class="comment">// some - ANY element passes?</span>
+          <span class="keyword">const</span>
+          <span class="variable">hasOdd</span> =
+          <span class="variable">numbers</span>.<span class="function"
+            >some</span
+          >(<span class="keyword">function</span>(<span class="variable"
+            >num</span
+          >) { <span class="keyword">return</span>
+          <span class="variable">num</span> % <span class="number">2</span> ===
+          <span class="number">1</span>; });
+          <span class="function">console</span>.<span class="function">log</span
+          >(<span class="variable">hasOdd</span>);
+          <span class="comment">// false</span>
+
+          <span class="comment">// every - ALL elements pass?</span>
+          <span class="keyword">const</span>
+          <span class="variable">allEven</span> =
+          <span class="variable">numbers</span>.<span class="function"
+            >every</span
+          >(<span class="keyword">function</span>(<span class="variable"
+            >num</span
+          >) { <span class="keyword">return</span>
+          <span class="variable">num</span> % <span class="number">2</span> ===
+          <span class="number">0</span>; });
+          <span class="function">console</span>.<span class="function">log</span
+          >(<span class="variable">allEven</span>);
+          <span class="comment">// true</span>
+        </div>
+
+        <h2>Method Comparison</h2>
+        <table class="status-table">
+          <tr>
+            <th>Method</th>
+            <th>Returns</th>
+            <th>Use Case</th>
+          </tr>
+          <tr>
+            <td>forEach</td>
+            <td>undefined</td>
+            <td>Side effects</td>
+          </tr>
+          <tr>
+            <td>map</td>
+            <td>New array</td>
+            <td>Transform</td>
+          </tr>
+          <tr>
+            <td>filter</td>
+            <td>New array</td>
+            <td>Select</td>
+          </tr>
+          <tr>
+            <td>reduce</td>
+            <td>Single value</td>
+            <td>Accumulate</td>
+          </tr>
+          <tr>
+            <td>find</td>
+            <td>Element</td>
+            <td>Get first match</td>
+          </tr>
+          <tr>
+            <td>some</td>
+            <td>Boolean</td>
+            <td>Check any</td>
+          </tr>
+          <tr>
+            <td>every</td>
+            <td>Boolean</td>
+            <td>Check all</td>
+          </tr>
+        </table>
+
+        <h2>Chaining Methods</h2>
+        <div class="code-block">
+          <span class="keyword">const</span>
+          <span class="variable">transactions</span> = [<span class="number"
+            >100</span
+          >, <span class="number">-50</span>, <span class="number">200</span>,
+          <span class="number">-30</span>, <span class="number">500</span>,
+          <span class="number">-100</span>];
+
+          <span class="comment">// Total income over 100</span>
+          <span class="keyword">const</span>
+          <span class="variable">totalHighIncome</span> =
+          <span class="variable">transactions</span> .<span class="function"
+            >filter</span
+          >(<span class="keyword">function</span>(<span class="variable"
+            >amount</span
+          >) { <span class="keyword">return</span>
+          <span class="variable">amount</span> > <span class="number">0</span>;
+          }) .<span class="function">filter</span>(<span class="keyword"
+            >function</span
+          >(<span class="variable">amount</span>) {
+          <span class="keyword">return</span>
+          <span class="variable">amount</span> >
+          <span class="number">100</span>; }) .<span class="function"
+            >reduce</span
+          >(<span class="keyword">function</span>(<span class="variable"
+            >sum</span
+          >, <span class="variable">amount</span>) {
+          <span class="keyword">return</span>
+          <span class="variable">sum</span> +
+          <span class="variable">amount</span>; },
+          <span class="number">0</span>);
+
+          <span class="function">console</span>.<span class="function">log</span
+          >(<span class="variable">totalHighIncome</span>);
+          <span class="comment">// 700 (100+200+500)</span>
+        </div>
+
+        <div class="page-nav">
+          <a href="prototypes.html" class="nav-btn">Previous: Prototypes</a>
+          <a href="dom-manipulation.html" class="nav-btn"
+            >Next: DOM Manipulation</a
+          >
+        </div>
+      </div>
+    </main>
+
+    <script src="../js/main.js"></script>
+  </body>
+</html>

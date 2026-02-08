@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DOM Manipulation - JavaScript Mastery</title>
+    <link rel="stylesheet" href="../css/style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Segoe%20UI:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="nav-brand"><i class="fab fa-js"></i> JS Mastery</div>
+      <ul class="nav-links">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../index.html#topics">Topics</a></li>
+        <li><a href="cheatsheet.html" target="_blank">Cheatsheet</a></li>
+      </ul>
+      <button id="themeToggle" class="theme-toggle">Night Mode</button>
+    </nav>
+
+    <main class="page-content">
+      <div class="container">
+        <div class="breadcrumb">
+          <a href="../index.html">Home</a>
+          <span>/</span>
+          <span>DOM Manipulation</span>
+        </div>
+
+        <h1>DOM Manipulation</h1>
+
+        <h2>What is the DOM?</h2>
+        <p>
+          DOM (Document Object Model) is a programming interface for HTML. It
+          represents the page so programs can change the structure, style, and
+          content.
+        </p>
+
+        <div class="rule-box">
+          <strong>Analogy:</strong>
+          <p style="margin-top: 8px">
+            The DOM is like a family tree for your HTML. Each element is a node,
+            and they all connect to each other through parent-child
+            relationships!
+          </p>
+        </div>
+
+        <h2>Selecting Elements</h2>
+
+        <h3>By ID</h3>
+        <div class="code-block">
+          <span class="keyword">const</span>
+          <span class="variable">element</span> =
+          <span class="builtin">document</span>.<span class="function"
+            >getElementById</span
+          >(<span class="string">"myId"</span>);
+        </div>
+
+        <h3>By Class</h3>
+        <div class="code-block">
+          <span class="keyword">const</span>
+          <span class="variable">items</span> =
+          <span class="builtin">document</span>.<span class="function"
+            >getElementsByClassName</span
+          >(<span class="string">"item"</span>);
+        </div>
+
+        <h3>By Tag</h3>
+        <div class="code-block">
+          <span class="keyword">const</span>
+          <span class="variable">buttons</span> =
+          <span class="builtin">document</span>.<span class="function"
+            >getElementsByTagName</span
+          >(<span class="string">"button"</span>);
+        </div>
+
+        <h3>CSS Selectors (Recommended)</h3>
+        <div class="code-block">
+          <span class="comment">// Single element</span>
+          <span class="keyword">const</span> <span class="variable">el</span> =
+          <span class="builtin">document</span>.<span class="function"
+            >querySelector</span
+          >(<span class="string">"#myId .item"</span>);
+          <span class="comment">// All matching elements</span>
+          <span class="keyword">const</span> <span class="variable">els</span> =
+          <span class="builtin">document</span>.<span class="function"
+            >querySelectorAll</span
+          >(<span class="string">".item"</span>);
+        </div>
+
+        <h2>Modifying Content</h2>
+
+        <h3>textContent vs innerHTML</h3>
+        <div class="code-block">
+          <span class="comment">// Safe - only text</span>
+          <span class="variable">element</span>.<span class="property"
+            >textContent</span
+          >
+          = <span class="string">"Hello World!"</span>;
+          <span class="comment">// Include HTML tags</span>
+          <span class="variable">element</span>.<span class="property"
+            >innerHTML</span
+          >
+          =
+          <span class="string"
+            >"<span class="tag">h1</span><span class="tag">Title</span
+            ><span class="tag">/h1</span>"</span
+          >;
+        </div>
+
+        <h2>Modifying Styles</h2>
+        <div class="code-block">
+          <span class="variable">element</span>.<span class="property"
+            >style</span
+          >.<span class="property">color</span> =
+          <span class="string">"red"</span>;
+          <span class="variable">element</span>.<span class="property"
+            >style</span
+          >.<span class="property">backgroundColor</span> =
+          <span class="string">"yellow"</span>;
+          <span class="variable">element</span>.<span class="property"
+            >style</span
+          >.<span class="property">fontSize</span> =
+          <span class="string">"20px"</span>;
+        </div>
+
+        <h2>Creating & Adding Elements</h2>
+        <div class="code-block">
+          <span class="comment">// Create new element</span>
+          <span class="keyword">const</span>
+          <span class="variable">newDiv</span> =
+          <span class="builtin">document</span>.<span class="function"
+            >createElement</span
+          >(<span class="string">"div"</span>);
+          <span class="variable">newDiv</span>.<span class="property"
+            >textContent</span
+          >
+          = <span class="string">"I'm new!"</span>;
+          <span class="variable">newDiv</span>.<span class="property"
+            >className</span
+          >
+          = <span class="string">"box"</span>;
+          <span class="comment">// Add to DOM</span>
+          <span class="builtin">document</span>.<span class="property"
+            >body</span
+          >.<span class="function">appendChild</span>(<span class="variable"
+            >newDiv</span
+          >);
+          <span class="comment">// Or insert before</span>
+          <span class="variable">parent</span>.<span class="function"
+            >insertBefore</span
+          >(<span class="variable">newDiv</span>,
+          <span class="variable">existingElement</span>);
+        </div>
+
+        <h2>Event Handling</h2>
+
+        <h3>addEventListener</h3>
+        <div class="code-block">
+          <span class="keyword">const</span>
+          <span class="variable">button</span> =
+          <span class="builtin">document</span>.<span class="function"
+            >getElementById</span
+          >(<span class="string">"myButton"</span>);
+          <span class="variable">button</span>.<span class="function"
+            >addEventListener</span
+          >(<span class="string">"click"</span>,
+          <span class="keyword">function</span>(<span class="variable"
+            >event</span
+          >) { <span class="function">console</span>.<span class="function"
+            >log</span
+          >(<span class="string">"Button clicked!"</span>);
+          <span class="function">console</span>.<span class="function">log</span
+          >(<span class="variable">event</span>.<span class="property"
+            >target</span
+          >); });
+        </div>
+
+        <h3>Common Events</h3>
+        <div class="code-block">
+          <span class="comment">// Click</span>
+          <span class="variable">element</span>.<span class="function"
+            >addEventListener</span
+          >(<span class="string">"click"</span>,
+          <span class="variable">handler</span>);
+          <span class="comment">// Double click</span>
+          <span class="variable">element</span>.<span class="function"
+            >addEventListener</span
+          >(<span class="string">"dblclick"</span>,
+          <span class="variable">handler</span>);
+          <span class="comment">// Mouse hover</span>
+          <span class="variable">element</span>.<span class="function"
+            >addEventListener</span
+          >(<span class="string">"mouseenter"</span>,
+          <span class="variable">handler</span>);
+          <span class="comment">// Input change</span>
+          <span class="variable">input</span>.<span class="function"
+            >addEventListener</span
+          >(<span class="string">"change"</span>,
+          <span class="variable">handler</span>);
+          <span class="comment">// Keyboard</span>
+          <span class="variable">document</span>.<span class="function"
+            >addEventListener</span
+          >(<span class="string">"keydown"</span>,
+          <span class="variable">handler</span>);
+        </div>
+
+        <h2>Removing Elements</h2>
+        <div class="code-block">
+          <span class="comment">// Remove from DOM</span>
+          <span class="variable">element</span>.<span class="function"
+            >remove</span
+          >();
+          <span class="comment">// Remove child</span>
+          <span class="variable">parent</span>.<span class="function"
+            >removeChild</span
+          >(<span class="variable">element</span>);
+        </div>
+
+        <h2>Important Concepts</h2>
+        <table class="status-table">
+          <tr>
+            <th>Concept</th>
+            <th>Description</th>
+          </tr>
+          <tr>
+            <td>DOM Tree</td>
+            <td>Hierarchical structure of all elements</td>
+          </tr>
+          <tr>
+            <td>Event Bubbling</td>
+            <td>Events propagate up from child to parent</td>
+          </tr>
+          <tr>
+            <td>Event Delegation</td>
+            <td>Single handler for multiple children</td>
+          </tr>
+          <tr>
+            <td>Reflow</td>
+            <td>Browser recalculates layout</td>
+          </tr>
+          <tr>
+            <td>Repaint</td>
+            <td>Browser redraws visual changes</td>
+          </tr>
+        </table>
+
+        <h2>Interview QA</h2>
+
+        <div class="qa-box">
+          <strong>Q: DOM Content Loaded vs window load?</strong>
+          <p style="margin-top: 10px">
+            <strong>A:</strong> DOMContentLoaded fires when HTML is parsed but
+            before images/styles load. window.load fires when everything
+            (including images) is loaded.
+          </p>
+        </div>
+
+        <div class="qa-box">
+          <strong>Q: Event bubbling vs capturing?</strong>
+          <p style="margin-top: 10px">
+            <strong>A:</strong> Bubbling: event fires on element, then bubbles
+            up. Capturing: event fires from parent down to element. Use 3rd
+            parameter in addEventListener to enable capturing.
+          </p>
+        </div>
+
+        <div class="page-nav">
+          <a href="array-methods.html" class="nav-btn"
+            >Previous: Array Methods</a
+          >
+          <a href="cheatsheet.html" class="nav-btn">Next: Cheatsheet</a>
+        </div>
+      </div>
+    </main>
+
+    <script src="../js/main.js"></script>
+  </body>
+</html>

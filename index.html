@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JavaScript Mastery - Complete Learning Path</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Segoe+UI:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <!-- Background Pattern -->
+    <div class="bg-pattern"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+      <div class="nav-brand"><i class="fab fa-js"></i> JS Mastery</div>
+      <ul class="nav-links">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="#topics">Topics</a></li>
+        <li>
+          <a href="pages/cheatsheet.html" target="_blank">Cheatsheet 📋</a>
+        </li>
+      </ul>
+      <button id="themeToggle" class="theme-toggle">🌙 Night Mode</button>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero">
+      <div class="hero-content">
+        <h1>🚀 Master JavaScript from Zero to Hero</h1>
+        <p>
+          A comprehensive, in-depth guide with analogies, code snippets, and
+          real-world examples
+        </p>
+        <div class="hero-buttons">
+          <a href="#topics" class="btn btn-primary">Start Learning</a>
+          <a href="pages/cheatsheet.html" class="btn btn-secondary"
+            >Quick Cheatsheet</a
+          >
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="code-animation">
+          const learnJS = () => { return "Success!"; };
+        </div>
+      </div>
+    </header>
+
+    <!-- Stats Section -->
+    <section class="stats">
+      <div class="stat-item">
+        <i class="fas fa-book-open"></i>
+        <h3>11 Topics</h3>
+        <p>Comprehensive Coverage</p>
+      </div>
+      <div class="stat-item">
+        <i class="fas fa-code"></i>
+        <h3>50+ Examples</h3>
+        <p>Code Snippets</p>
+      </div>
+      <div class="stat-item">
+        <i class="fas fa-brain"></i>
+        <h3>Analogies</h3>
+        <p>Easy Understanding</p>
+      </div>
+      <div class="stat-item">
+        <i class="fas fa-clipboard-check"></i>
+        <h3>Q&A</h3>
+        <p>Interview Prep</p>
+      </div>
+    </section>
+
+    <!-- Topics Section -->
+    <section id="topics" class="topics-section">
+      <h2 class="section-title">📚 All Topics Covered</h2>
+      <p class="section-subtitle">Click on any topic to start learning</p>
+
+      <div class="topics-grid">
+        <!-- Core Concepts -->
+        <div class="topic-card">
+          <div class="card-icon">📦</div>
+          <h3>Data Types</h3>
+          <p>Primitive & Non-Primitive types, Type coercion</p>
+          <a href="pages/types.html" class="card-link">Learn More →</a>
+        </div>
+
+        <div class="topic-card">
+          <div class="card-icon">🏗️</div>
+          <h3>Hoisting</h3>
+          <p>How JS moves declarations, TDZ, var vs let vs const</p>
+          <a href="pages/hoisting.html" class="card-link">Learn More →</a>
+        </div>
+
+        <div class="topic-card">
+          <div class="card-icon">🎬</div>
+          <h3>Execution Context</h3>
+          <p>How JS executes code, Memory & Code phases</p>
+          <a href="pages/execution-context.html" class="card-link"
+            >Learn More →</a
+          >
+        </div>
+
+        <div class="topic-card">
+          <div class="card-icon">🔒</div>
+          <h3>Closures</h3>
+          <p>Function bundled with environment, Data privacy</p>
+          <a href="pages/closures.html" class="card-link">Learn More →</a>
+        </div>
+
+        <!-- Async JavaScript -->
+        <div class="topic-card featured">
+          <div class="card-icon">🤝</div>
+          <h3>Promises</h3>
+          <p>States, Chaining, Error handling, API calls</p>
+          <a href="pages/promises.html" class="card-link">Learn More →</a>
+        </div>
+
+        <div class="topic-card featured">
+          <div class="card-icon">⚡</div>
+          <h3>Async/Await</h3>
+          <p>Syntactic sugar for Promises, Error handling</p>
+          <a href="pages/async-await.html" class="card-link">Learn More →</a>
+        </div>
+
+        <div class="topic-card">
+          <div class="card-icon">🔄</div>
+          <h3>Event Loop</h3>
+          <p>Call Stack, Callback Queue, Microtask Queue</p>
+          <a href="pages/event-loop.html" class="card-link">Learn More →</a>
+        </div>
+
+        <div class="topic-card">
+          <div class="card-icon">🎯</div>
+          <h3>This Keyword</h3>
+          <p>Dynamic binding, Call/Apply/Bind, Arrow functions</p>
+          <a href="pages/this-keyword.html" class="card-link">Learn More →</a>
+        </div>
+
+        <!-- Advanced Concepts -->
+        <div class="topic-card">
+          <div class="card-icon">🧬</div>
+          <h3>Prototypes</h3>
+          <p>Inheritance, __proto__, Object.create</p>
+          <a href="pages/prototypes.html" class="card-link">Learn More →</a>
+        </div>
+
+        <div class="topic-card">
+          <div class="card-icon">📋</div>
+          <h3>Array Methods</h3>
+          <p>Map, Filter, Reduce, Find, forEach, and more</p>
+          <a href="pages/array-methods.html" class="card-link">Learn More →</a>
+        </div>
+
+        <div class="topic-card">
+          <div class="card-icon">🖱️</div>
+          <h3>DOM Manipulation</h3>
+          <p>Selecting elements, Events, Dynamic updates</p>
+          <a href="pages/dom-manipulation.html" class="card-link"
+            >Learn More →</a
+          >
+        </div>
+
+        <div class="topic-card special">
+          <div class="card-icon">📋</div>
+          <h3>Master Cheatsheet</h3>
+          <p>All concepts in a nutshell - Quick revision!</p>
+          <a href="pages/cheatsheet.html" class="card-link"
+            >View Cheatsheet →</a
+          >
+        </div>
+      </div>
+    </section>
+
+    <!-- Learning Path -->
+    <section class="learning-path">
+      <h2 class="section-title">🗺️ Recommended Learning Path</h2>
+      <div class="path-steps">
+        <div class="path-step">
+          <div class="step-number">1</div>
+          <div class="step-content">
+            <h4>Foundation</h4>
+            <p>Data Types → Hoisting → Execution Context</p>
+          </div>
+        </div>
+        <div class="path-arrow">→</div>
+        <div class="path-step">
+          <div class="step-number">2</div>
+          <div class="step-content">
+            <h4>Core Concepts</h4>
+            <p>Closures → This Keyword → Prototypes</p>
+          </div>
+        </div>
+        <div class="path-arrow">→</div>
+        <div class="path-step">
+          <div class="step-number">3</div>
+          <div class="step-content">
+            <h4>Async JavaScript</h4>
+            <p>Promises → Async/Await → Event Loop</p>
+          </div>
+        </div>
+        <div class="path-arrow">→</div>
+        <div class="path-step">
+          <div class="step-number">4</div>
+          <div class="step-content">
+            <h4>Practical Skills</h4>
+            <p>Array Methods → DOM Manipulation</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div class="footer-content">
+        <h3>JavaScript Mastery Course</h3>
+        <p>Built with ❤️ for learning JavaScript thoroughly</p>
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="pages/cheatsheet.html">Cheatsheet</a>
+          <a href="#topics">Topics</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+  </body>
+</html>

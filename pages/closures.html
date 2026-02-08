@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Closures - JavaScript Mastery</title>
+    <link rel="stylesheet" href="../css/style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Segoe%20UI:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="nav-brand"><i class="fab fa-js"></i> JS Mastery</div>
+      <ul class="nav-links">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../index.html#topics">Topics</a></li>
+        <li><a href="cheatsheet.html" target="_blank">Cheatsheet</a></li>
+      </ul>
+      <button id="themeToggle" class="theme-toggle">Night Mode</button>
+    </nav>
+
+    <main class="page-content">
+      <div class="container">
+        <div class="breadcrumb">
+          <a href="../index.html">Home</a>
+          <span>/</span>
+          <span>Closures</span>
+        </div>
+
+        <h1>Closures in JavaScript</h1>
+
+        <h2>What is a Closure?</h2>
+        <p>
+          A closure is a function that <strong>remembers variables</strong> from
+          its outer scope even after that scope has finished executing.
+        </p>
+
+        <div class="rule-box">
+          <strong>Real-World Analogy:</strong>
+          <p style="margin-top: 8px">
+            You take notes from a classroom. Even after leaving, you still have
+            access to those notes. The closure is like your notebook - it
+            "closes over" the information!
+          </p>
+        </div>
+
+        <h3>Basic Example</h3>
+        <div class="code-block">
+          <span class="keyword">function</span>
+          <span class="function">outerFunction</span>() {
+          <span class="keyword">let</span>
+          <span class="variable">outerVariable</span> =
+          <span class="string">"I'm from outer scope"</span>;
+          <span class="keyword">function</span>
+          <span class="function">innerFunction</span>() {
+          <span class="function">console</span>.<span class="function">log</span
+          >(<span class="variable">outerVariable</span>); }
+          <span class="keyword">return</span>
+          <span class="function">innerFunction</span>; }
+
+          <span class="keyword">const</span>
+          <span class="variable">myClosure</span> =
+          <span class="function">outerFunction</span>();
+          <span class="variable">myClosure</span>();
+          <span class="comment">// "I'm from outer scope"</span>
+          <span class="comment"
+            >// outerFunction has finished, but innerFunction still has
+            access!</span
+          >
+        </div>
+
+        <h2>Use Cases</h2>
+
+        <div class="comparison-grid">
+          <div class="comparison-item">
+            <h4>1. Data Privacy</h4>
+            <div class="code-block">
+              <span class="keyword">function</span>
+              <span class="function">createCounter</span>() {
+              <span class="keyword">let</span>
+              <span class="variable">count</span> =
+              <span class="number">0</span>;
+              <span class="comment">// Private!</span>
+              <span class="keyword">return</span> {
+              <span class="property">increment</span>:
+              <span class="keyword">function</span>() {
+              <span class="variable">count</span>++;
+              <span class="keyword">return</span>
+              <span class="variable">count</span>; },
+              <span class="property">getCount</span>:
+              <span class="keyword">function</span>() {
+              <span class="keyword">return</span>
+              <span class="variable">count</span>; } }; }
+
+              <span class="keyword">const</span>
+              <span class="variable">counter</span> =
+              <span class="function">createCounter</span>();
+              <span class="function">console</span>.<span class="function"
+                >log</span
+              >(<span class="variable">counter</span>.<span class="function"
+                >increment</span
+              >()); <span class="comment">// 1</span>
+              <span class="function">console</span>.<span class="function"
+                >log</span
+              >(<span class="variable">counter</span>.<span class="function"
+                >increment</span
+              >()); <span class="comment">// 2</span>
+              <span class="comment"
+                >// counter.count is undefined! It's private.</span
+              >
+            </div>
+          </div>
+
+          <div class="comparison-item">
+            <h4>2. Function Factory</h4>
+            <div class="code-block">
+              <span class="keyword">function</span>
+              <span class="function">multiplier</span>(<span class="variable"
+                >factor</span
+              >) { <span class="keyword">return</span>
+              <span class="keyword">function</span>(<span class="variable"
+                >number</span
+              >) { <span class="keyword">return</span>
+              <span class="variable">number</span> *
+              <span class="variable">factor</span>; }; }
+
+              <span class="keyword">const</span>
+              <span class="variable">double</span> =
+              <span class="function">multiplier</span>(<span class="number"
+                >2</span
+              >); <span class="keyword">const</span>
+              <span class="variable">triple</span> =
+              <span class="function">multiplier</span>(<span class="number"
+                >3</span
+              >); <span class="function">console</span>.<span class="function"
+                >log</span
+              >(<span class="variable">double</span>(<span class="number"
+                >5</span
+              >)); <span class="comment">// 10</span>
+              <span class="function">console</span>.<span class="function"
+                >log</span
+              >(<span class="variable">double</span>(<span class="number"
+                >8</span
+              >)); <span class="comment">// 16</span>
+              <span class="function">console</span>.<span class="function"
+                >log</span
+              >(<span class="variable">triple</span>(<span class="number"
+                >5</span
+              >)); <span class="comment">// 15</span>
+            </div>
+          </div>
+        </div>
+
+        <h2>Common Bug - Loop with Closures</h2>
+
+        <div class="comparison-grid">
+          <div class="comparison-item">
+            <h4>Bug (var)</h4>
+            <div class="code-block">
+              <span class="keyword">for</span> (<span class="keyword">var</span>
+              <span class="variable">i</span> = <span class="number">0</span>;
+              <span class="variable">i</span> < <span class="number">3</span>;
+              <span class="variable">i</span>++) {
+              <span class="function">setTimeout</span>(<span class="keyword"
+                >function</span
+              >() { <span class="function">console</span>.<span class="function"
+                >log</span
+              >(<span class="variable">i</span>); },
+              <span class="number">100</span>); }
+              <span class="comment">// Output: 3, 3, 3 (wrong!)</span>
+              <span class="comment">// var is function-scoped</span>
+            </div>
+          </div>
+          <div class="comparison-item">
+            <h4>Fix (let)</h4>
+            <div class="code-block">
+              <span class="keyword">for</span> (<span class="keyword">let</span>
+              <span class="variable">i</span> = <span class="number">0</span>;
+              <span class="variable">i</span> < <span class="number">3</span>;
+              <span class="variable">i</span>++) {
+              <span class="function">setTimeout</span>(<span class="keyword"
+                >function</span
+              >() { <span class="function">console</span>.<span class="function"
+                >log</span
+              >(<span class="variable">i</span>); },
+              <span class="number">100</span>); }
+              <span class="comment">// Output: 0, 1, 2 (correct!)</span>
+              <span class="comment">// let is block-scoped</span>
+            </div>
+          </div>
+        </div>
+
+        <h2>Interview QA</h2>
+
+        <div class="qa-box">
+          <strong>Q: What is a closure in JavaScript?</strong>
+          <p style="margin-top: 10px">
+            <strong>A:</strong> A closure is a function that has access to
+            variables from its outer scope, even after the outer function has
+            returned. The closure "remembers" the environment in which it was
+            created.
+          </p>
+        </div>
+
+        <div class="qa-box">
+          <strong>Q: What will be the output?</strong>
+          <div class="code-block">
+            <span class="keyword">function</span>
+            <span class="function">buildFunctions</span>() {
+            <span class="keyword">var</span> <span class="variable">arr</span> =
+            []; <span class="keyword">for</span> (<span class="keyword"
+              >var</span
+            >
+            <span class="variable">i</span> = <span class="number">0</span>;
+            <span class="variable">i</span> < <span class="number">3</span>;
+            <span class="variable">i</span>++) {
+            <span class="variable">arr</span>.<span class="function">push</span
+            >(<span class="keyword">function</span>() {
+            <span class="function">console</span>.<span class="function"
+              >log</span
+            >(<span class="variable">i</span>); }); }
+            <span class="keyword">return</span>
+            <span class="variable">arr</span>; }
+
+            <span class="keyword">var</span>
+            <span class="variable">funcs</span> =
+            <span class="function">buildFunctions</span>();
+            <span class="variable">funcs</span>[<span class="number">0</span
+            >](); <span class="variable">funcs</span>[<span class="number"
+              >1</span
+            >](); <span class="variable">funcs</span>[<span class="number"
+              >2</span
+            >]();
+          </div>
+          <p style="margin-top: 10px">
+            <strong>A:</strong> 3, 3, 3 (all share same i)
+          </p>
+        </div>
+
+        <div class="page-nav">
+          <a href="execution-context.html" class="nav-btn"
+            >Previous: Execution Context</a
+          >
+          <a href="this-keyword.html" class="nav-btn">Next: This Keyword</a>
+        </div>
+      </div>
+    </main>
+
+    <script src="../js/main.js"></script>
+  </body>
+</html>

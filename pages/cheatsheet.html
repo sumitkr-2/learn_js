@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JavaScript Complete Cheatsheet</title>
+    <link rel="stylesheet" href="../css/style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Segoe%20UI:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="nav-brand"><i class="fab fa-js"></i> JS Mastery</div>
+      <ul class="nav-links">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../index.html#topics">Topics</a></li>
+      </ul>
+      <button id="themeToggle" class="theme-toggle">Night Mode</button>
+    </nav>
+
+    <main class="page-content">
+      <div class="container">
+        <div class="cheatsheet-hero">
+          <h1>JavaScript Complete Cheatsheet</h1>
+          <p>All essential concepts in one place - Quick Reference!</p>
+        </div>
+
+        <div class="quick-nav">
+          <a href="#variables">Variables</a>
+          <a href="#types">Data Types</a>
+          <a href="#functions">Functions</a>
+          <a href="#objects">Objects</a>
+          <a href="#arrays">Arrays</a>
+          <a href="#async">Async</a>
+          <a href="#dom">DOM</a>
+        </div>
+
+        <div class="cheatsheet-grid">
+          <div class="cheatsheet-card">
+            <div class="cheatsheet-header">Variables</div>
+            <div class="cheatsheet-content">
+              <ul>
+                <li>
+                  <span class="code-mini">var</span> - Function-scoped, hoisted
+                </li>
+                <li><span class="code-mini">let</span> - Block-scoped, TDZ</li>
+                <li>
+                  <span class="code-mini">const</span> - Block-scoped, no
+                  reassign
+                </li>
+                <li>
+                  <span class="code-mini">var x;</span> - undefined (hoisted)
+                </li>
+                <li>
+                  <span class="code-mini">let x;</span> - ReferenceError in TDZ
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="cheatsheet-card">
+            <div class="cheatsheet-header">Data Types</div>
+            <div class="cheatsheet-content">
+              <ul>
+                <li>
+                  <span class="code-mini">String</span> - "text", 'text',
+                  `template`
+                </li>
+                <li>
+                  <span class="code-mini">Number</span> - 42, 3.14, Infinity,
+                  NaN
+                </li>
+                <li><span class="code-mini">Boolean</span> - true, false</li>
+                <li>
+                  <span class="code-mini">Undefined</span> - declared, no value
+                </li>
+                <li><span class="code-mini">Null</span> - intentional empty</li>
+                <li>
+                  <span class="code-mini">Symbol</span> - unique identifier
+                </li>
+                <li><span class="code-mini">BigInt</span> - 123n (large)</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="cheatsheet-card">
+            <div class="cheatsheet-header">Type Coercion</div>
+            <div class="cheatsheet-content">
+              <ul>
+                <li><span class="code-mini">"5" + 3</span> → "53" (string)</li>
+                <li><span class="code-mini">"5" - 3</span> → 2 (number)</li>
+                <li><span class="code-mini">true + 1</span> → 2</li>
+                <li><span class="code-mini">Boolean("")</span> → false</li>
+                <li><span class="code-mini">Number("42")</span> → 42</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="cheatsheet-card">
+            <div class="cheatsheet-header">Falsy Values</div>
+            <div class="cheatsheet-content">
+              <ul>
+                <li><span class="code-mini">false</span></li>
+                <li><span class="code-mini">0, -0</span></li>
+                <li><span class="code-mini">""</span> (empty string)</li>
+                <li><span class="code-mini">null</span></li>
+                <li><span class="code-mini">undefined</span></li>
+                <li><span class="code-mini">NaN</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="cheatsheet-card">
+            <div class="cheatsheet-header">Functions</div>
+            <div class="cheatsheet-content">
+              <ul>
+                <li>
+                  <span class="code-mini">function name() {}</span> -
+                  Declaration
+                </li>
+                <li>
+                  <span class="code-mini">const fn = function() {}</span> -
+                  Expression
+                </li>
+                <li>
+                  <span class="code-mini">const fn = () => {}</span> - Arrow
+                </li>
+                <li>
+                  <span class="code-mini">(...args) => {}</span> - Rest params
+                </li>
+                <li><span class="code-mini">fn(...arr)</span> - Spread</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="cheatsheet-card">
+            <div class="cheatsheet-header">This Keyword</div>
+            <div class="cheatsheet-content">
+              <ul>
+                <li>
+                  <span class="code-mini">obj.method()</span> - 'this' = obj
+                </li>
+                <li><span class="code-mini">fn()</span> - global/undefined</li>
+                <li><span class="code-mini">new Fn()</span> - new object</li>
+                <li>
+                  <span class="code-mini">fn.call(obj)</span> - 'this' = obj
+                </li>
+                <li>
+                  <span class="code-mini">fn.bind(obj)</span> - permanently bind
+                </li>
+                <li><span class="code-mini">arrow</span> - lexical this</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="cheatsheet-card">
+            <div class="cheatsheet-header">Closures</div>
+            <div class="cheatsheet-content">
+              <ul>
+                <li>Function remembers outer variables</li>
+                <li>Used for: data privacy, factories</li>
+                <li>
+                  <span class="code-mini">for (let i=0; i<3; i++)</span> - fix
+                </li>
+                <li>var shares, let has own scope</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="cheatsheet-card">
+            <div class="cheatsheet-header">Promises</div>
+            <div class="cheatsheet-content">
+              <ul>
+                <li>States: pending, fulfilled, rejected</li>
+                <li><span class="code-mini">resolve(value)</span> - success</li>
+                <li><span class="code-mini">reject(error)</span> - failure</li>
+                <li><span class="code-mini">.then()</span> - resolve</li>
+                <li><span class="code-mini">.catch()</span> - reject</li>
+                <li>
+                  <span class="code-mini">Promise.all()</span> - all succeed
+                </li>
+                <li>
+                  <span class="code-mini">Promise.race()</span> - first wins
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="cheatsheet-card">
+            <div class="cheatsheet-header">Async/Await</div>
+            <div class="cheatsheet-content">
+              <ul>
+                <li>
+                  <span class="code-mini">async function fn()</span> - returns
+                  Promise
+                </li>
+                <li>
+                  <span class="code-mini">await promise</span> - pause until
+                  resolve
+                </li>
+                <li>await only inside async functions</li>
+                <li>Use <span class="code-mini">try/catch</span> for errors</li>
+                <li>
+                  <span class="code-mini">Promise.all()</span> for parallel
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="cheatsheet-card">
+            <div class="cheatsheet-header">Event Loop</div>
+            <div class="cheatsheet-content">
+              <ul>
+                <li>
+                  <span class="code-mini">Call Stack</span> - LIFO execution
+                </li>
+                <li>
+                  <span class="code-mini">Web APIs</span> - setTimeout, fetch
+                </li>
+                <li>
+                  <span class="code-mini">Microtasks</span> - Promises (HIGH)
+                </li>
+                <li>
+                  <span class="code-mini">Macrotasks</span> - setTimeout (LOW)
+                </li>
+                <li>Microtasks run BEFORE macrotasks</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="cheatsheet-card">
+            <div class="cheatsheet-header">Objects</div>
+            <div class="cheatsheet-content">
+              <ul>
+                <li><span class="code-mini">{ a: 1, b: 2 }</span> - Literal</li>
+                <li><span class="code-mini">obj.key</span> - Dot notation</li>
+                <li><span class="code-mini">obj["key"]</span> - Bracket</li>
+                <li><span class="code-mini">delete obj.key</span> - Remove</li>
+                <li><span class="code-mini">"key" in obj</span> - Check</li>
+                <li>
+                  <span class="code-mini">Object.keys(obj)</span> - Get keys
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="cheatsheet-card">
+            <div class="cheatsheet-header">Arrays</div>
+            <div class="cheatsheet-content">
+              <ul>
+                <li><span class="code-mini">push()</span> - Add to end</li>
+                <li><span class="code-mini">pop()</span> - Remove end</li>
+                <li><span class="code-mini">unshift()</span> - Add start</li>
+                <li><span class="code-mini">shift()</span> - Remove start</li>
+                <li><span class="code-mini">map()</span> - Transform</li>
+                <li><span class="code-mini">filter()</span> - Select</li>
+                <li><span class="code-mini">reduce()</span> - Accumulate</li>
+                <li><span class="code-mini">find()</span> - First match</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="cheatsheet-card">
+            <div class="cheatsheet-header">DOM</div>
+            <div class="cheatsheet-content">
+              <ul>
+                <li><span class="code-mini">getElementById()</span> - By ID</li>
+                <li><span class="code-mini">querySelector()</span> - First</li>
+                <li><span class="code-mini">querySelectorAll()</span> - All</li>
+                <li>
+                  <span class="code-mini">textContent</span> - Change text
+                </li>
+                <li>
+                  <span class="code-mini">classList.add()</span> - Add class
+                </li>
+                <li>
+                  <span class="code-mini">addEventListener()</span> - Event
+                </li>
+                <li><span class="code-mini">createElement()</span> - New</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="cheatsheet-card">
+            <div class="cheatsheet-header">Prototypes</div>
+            <div class="cheatsheet-content">
+              <ul>
+                <li>
+                  <span class="code-mini">obj.__proto__</span> - Prototype ref
+                </li>
+                <li><span class="code-mini">hasOwnProperty()</span> - Own?</li>
+                <li>
+                  <span class="code-mini">Object.create(parent)</span> - Inherit
+                </li>
+                <li>
+                  <span class="code-mini">prototype</span> - On constructor
+                </li>
+                <li>ES6 classes are syntactic sugar</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="cheatsheet-card">
+            <div class="cheatsheet-header">Array Methods</div>
+            <div class="cheatsheet-content">
+              <ul>
+                <li>
+                  <span class="code-mini">forEach</span> → undefined (effects)
+                </li>
+                <li><span class="code-mini">map</span> → new array</li>
+                <li><span class="code-mini">filter</span> → new array</li>
+                <li><span class="code-mini">reduce</span> → single value</li>
+                <li><span class="code-mini">find</span> → element</li>
+                <li><span class="code-mini">some</span> → boolean</li>
+                <li><span class="code-mini">every</span> → boolean</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <h2 style="margin-top: 30px">Quick Comparison</h2>
+        <table class="status-table">
+          <tr>
+            <th>Topic</th>
+            <th>Key Point</th>
+          </tr>
+          <tr>
+            <td><strong>var vs let vs const</strong></td>
+            <td>var=function scope, let/const=block scope</td>
+          </tr>
+          <tr>
+            <td><strong>== vs ===</strong></td>
+            <td>== value, === value+type</td>
+          </tr>
+          <tr>
+            <td><strong>null vs undefined</strong></td>
+            <td>undefined=no assign, null=intentional</td>
+          </tr>
+          <tr>
+            <td><strong>map vs forEach</strong></td>
+            <td>map returns array, forEach undefined</td>
+          </tr>
+          <tr>
+            <td><strong>Arrow vs Regular fn</strong></td>
+            <td>Arrow=lexical this, Regular=dynamic</td>
+          </tr>
+        </table>
+
+        <h2 style="margin-top: 30px">Common Snippets</h2>
+        <div class="comparison-grid">
+          <div class="comparison-item">
+            <h4>Check Empty Object</h4>
+            <div class="code-block">
+              <span class="builtin">Object</span>.<span class="function"
+                >keys</span
+              >(<span class="variable">obj</span>).<span class="property"
+                >length</span
+              >
+              === <span class="number">0</span>
+            </div>
+          </div>
+          <div class="comparison-item">
+            <h4>Clone Object</h4>
+            <div class="code-block">
+              <span class="keyword">const</span>
+              <span class="variable">clone</span> = { ...<span class="variable"
+                >obj</span
+              >
+              };
+            </div>
+          </div>
+          <div class="comparison-item">
+            <h4>Clone Array</h4>
+            <div class="code-block">
+              <span class="keyword">const</span>
+              <span class="variable">clone</span> = [...<span class="variable"
+                >arr</span
+              >];
+            </div>
+          </div>
+          <div class="comparison-item">
+            <h4>Random Number</h4>
+            <div class="code-block">
+              <span class="builtin">Math</span>.<span class="function"
+                >floor</span
+              >(<span class="builtin">Math</span>.<span class="function"
+                >random</span
+              >() * <span class="variable">max</span>) +
+              <span class="variable">min</span>
+            </div>
+          </div>
+          <div class="comparison-item">
+            <h4>Sleep Function</h4>
+            <div class="code-block">
+              <span class="keyword">const</span>
+              <span class="variable">sleep</span> =
+              <span class="variable">ms</span> =>
+              <span class="keyword">new</span>
+              <span class="function">Promise</span>(<span class="variable"
+                >r</span
+              >
+              => <span class="function">setTimeout</span>(<span class="variable"
+                >r</span
+              >, <span class="variable">ms</span>));
+            </div>
+          </div>
+        </div>
+
+        <div class="page-nav" style="margin-top: 30px">
+          <a href="dom-manipulation.html" class="nav-btn">Previous: DOM</a>
+          <a href="../index.html" class="nav-btn">Back to Home</a>
+        </div>
+      </div>
+    </main>
+
+    <script src="../js/main.js"></script>
+  </body>
+</html>
